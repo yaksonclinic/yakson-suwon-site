@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "수원 약손한의원 | 우만동 한의원 진료·건강정보"
-description: "수원 팔달구 우만동 약손한의원의 진료시간, 위치, 진료 안내와 통증·소화·수면·체질 등 한의학 건강정보를 확인하세요."
+description: "목·어깨·허리 통증, 소화불편, 수면·스트레스 등 일상의 불편을 상담하는 수원 우만동 약손한의원. 진료 과정과 방문 전 준비사항을 확인하세요."
 image: /assets/img/og-yakson.png
 ---
 
@@ -40,11 +40,11 @@ image: /assets/img/og-yakson.png
   <div class="container hero-inner">
     <div>
       <span class="eyebrow">SUWON · UMAN-DONG</span>
-      <h1>몸의 불편을<br><em>차분히 살피는</em><br>수원 약손한의원</h1>
-      <p class="lead">수원 우만동에서 진료를 이어오고 있습니다. 진료 정보는 명확하게, 실제 진료실에서 자주 설명하는 건강정보는 한 주제씩 차곡차곡 기록합니다.</p>
+      <h1>반복되는 통증과 몸의 불편,<br><em>어디서부터 살펴야 할지</em><br>고민이신가요?</h1>
+      <p class="lead">수원 우만동 약손한의원은 목·어깨·허리 통증부터 소화불편, 수면·스트레스 등 일상의 증상을 상담합니다. 증상이 시작된 시기와 생활 상태를 함께 살피고, 현재 상태에 맞는 진료 방향을 안내합니다.</p>
       <div class="hero-actions">
-        <a class="button" href="{{ site.data.clinic.phone_uri }}">031-247-7522 전화 문의</a>
-        <a class="button secondary" href="{{ '/treatment/' | relative_url }}">진료 안내 보기</a>
+        <a class="button" href="{{ site.data.clinic.phone_uri }}">전화로 진료 문의하기</a>
+        <a class="button secondary" href="{{ '/first-visit/' | relative_url }}">첫 방문 안내 보기</a>
       </div>
     </div>
     <div class="hero-card" aria-label="약손한의원 핵심 안내">
@@ -65,6 +65,26 @@ image: /assets/img/og-yakson.png
   </div>
 </div>
 
+
+<section class="section patient-start" aria-labelledby="patient-start-title">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">YOUR FIRST STEP</span><h2 id="patient-start-title">불편한 증상부터 편하게 살펴보세요.</h2></div>
+      <p>원인이 궁금하거나 어떤 진료가 필요한지 망설여진다면, 해당 증상 안내와 첫 방문 과정을 먼저 확인해 보세요.</p>
+    </div>
+    <div class="patient-topic-links">
+      <a href="{{ '/clinic/pain/' | relative_url }}"><strong>목·어깨·허리 통증</strong><span>움직일 때 아프거나 자주 뻐근할 때 →</span></a>
+      <a href="{{ '/clinic/digestive/' | relative_url }}"><strong>소화·속 불편</strong><span>식후 더부룩함이나 명치 답답함이 반복될 때 →</span></a>
+      <a href="{{ '/clinic/sleep-stress/' | relative_url }}"><strong>수면·스트레스</strong><span>잠들기 어렵거나 긴장이 오래 이어질 때 →</span></a>
+    </div>
+    <div class="patient-steps">
+      <div><span>01 · 방문 전</span><h3>전화 문의·내원</h3><p>진료시간을 확인하고 현재 불편한 증상을 알려주세요. 검사자료나 복용약 목록이 있다면 준비해 주세요.</p></div>
+      <div><span>02 · 진료</span><h3>증상·생활 상태 확인</h3><p>증상이 시작된 시기와 양상, 병력·복용약을 살펴 필요한 진찰과 진료 방향을 상담합니다.</p></div>
+      <div><span>03 · 진료 후</span><h3>관리 방법 안내</h3><p>상태에 따라 생활관리와 추후 확인이 필요한 사항을 안내합니다. 치료 여부와 방법은 진찰 후 결정됩니다.</p></div>
+    </div>
+    <p class="patient-start-actions"><a class="button" href="{{ site.data.clinic.phone_uri }}">전화로 방문 전 문의하기</a> <a class="button secondary" href="{{ '/faq/' | relative_url }}">자주 묻는 질문 보기</a></p>
+  </div>
+</section>
 
 <section class="section clinic-guide">
   <div class="container">
