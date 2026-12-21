@@ -171,12 +171,13 @@
 <section class="clinic-page-hero">
   <div class="container">
     <span class="clinic-kicker">PAIN CLINIC</span>
-    <h1>통증 클리닉</h1>
+    <h1>목·어깨·허리 통증,<br>반복되어 걱정되시나요?</h1>
     <p class="clinic-lead">
       목·어깨·허리·무릎처럼 자주 아픈 부위만 보는 것이 아니라,
       <strong>언제 시작됐는지, 어떤 동작에서 심해지는지, 생활 속에서 무엇이 반복되는지</strong>를 함께 살펴봅니다.
       같은 부위의 통증도 시작 시점과 양상에 따라 확인해야 할 내용이 달라질 수 있습니다.
     </p>
+    <p class="patient-start-actions"><a class="button" href="{{ site.data.clinic.phone_uri }}">통증 진료 전화 문의</a> <a class="button secondary" href="{{ '/first-visit/' | relative_url }}">첫 방문 안내</a></p>
     <div class="clinic-nav" aria-label="통증 클리닉 페이지 바로가기">
       <a href="#symptoms">주요 통증</a>
       <a href="#check">진료 시 확인</a>
