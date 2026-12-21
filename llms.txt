@@ -25,6 +25,7 @@ permalink: /llms.txt
 ## 공식 페이지
 - 홈: {{ '/' | absolute_url }}
 - 한의원 소개: {{ '/clinic/' | absolute_url }}
+- 첫 방문 안내: {{ '/first-visit/' | absolute_url }}
 - 진료 안내: {{ '/treatment/' | absolute_url }}
 - 건강정보: {{ '/articles/' | absolute_url }}
 - 한의사가 알려주는 건강관리: {{ '/health-videos/' | absolute_url }}
