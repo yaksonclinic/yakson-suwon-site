@@ -173,12 +173,13 @@
 <section class="treatment-hero">
   <div class="container">
     <span class="eyebrow">TREATMENT GUIDE</span>
-    <h1>약손한의원의<br>진료안내</h1>
+    <h1>처음 방문하셔도<br>진료 흐름을 알 수 있도록</h1>
     <p>
-      질환명 하나만 보고 치료를 정하기보다 현재 증상과 기존 진단,
+      어떤 진료를 받게 될지 몰라 망설여지시나요? 현재 증상과 기존 진단,
       복용약, 생활습관과 진찰 소견을 함께 확인합니다.
-      환자분의 이야기를 충분히 듣고 현재 몸 상태에 필요한 진료 방향을 상담합니다.
+      환자분의 이야기를 듣고 진료 방향을 상담하며, 구체적인 치료 방법은 진찰 후 결정합니다.
     </p>
+    <p class="patient-start-actions"><a class="button" href="{{ site.data.clinic.phone_uri }}">전화로 방문 전 문의하기</a> <a class="button secondary" href="{{ '/first-visit/' | relative_url }}">초진 3단계 안내 보기</a></p>
   </div>
 </section>
 
@@ -289,7 +290,7 @@
       </div>
       <div class="actions">
         <a class="button" href="{{ site.data.clinic.phone_uri }}">전화 문의</a>
-        <a class="button secondary" href="{{ '/about/' | relative_url }}">원장 진료철학 보기</a>
+        <a class="button secondary" href="{{ '/first-visit/' | relative_url }}">첫 방문 준비 보기</a>
       </div>
     </div>
   </div>

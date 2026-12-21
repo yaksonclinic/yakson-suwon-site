@@ -173,12 +173,13 @@
 <section class="clinic-page-hero">
   <div class="container">
     <span class="clinic-kicker">DIGESTIVE CLINIC</span>
-    <h1>소화기 클리닉</h1>
+    <h1>먹고 나면 더부룩하고 답답한 속,<br>반복되어 불편하신가요?</h1>
     <p class="clinic-lead">
       소화불편은 단순히 무엇을 먹었는지만으로 설명되지 않는 경우가 있습니다.
       <strong>식사시간과 식사속도, 야식, 배변, 수면, 스트레스</strong>처럼
       매일 반복되는 생활리듬과 증상이 언제 심해지는지를 함께 살펴봅니다.
     </p>
+    <p class="patient-start-actions"><a class="button" href="{{ site.data.clinic.phone_uri }}">소화기 진료 전화 문의</a> <a class="button secondary" href="{{ '/first-visit/' | relative_url }}">첫 방문 안내</a></p>
     <div class="clinic-nav" aria-label="소화기 클리닉 페이지 바로가기">
       <a href="#symptoms">주요 증상</a>
       <a href="#damjeok">담적 관련 상담</a>
