@@ -7,7 +7,7 @@
   "alternateName": "{{ site.data.clinic.legal_name }}",
   "url": "{{ '/' | absolute_url }}",
   "telephone": "{{ site.data.clinic.phone }}",
-  "description": "{{ site.description | escape }}",
+  "description": {{ site.description | jsonify }},
   "foundingDate": "{{ site.data.clinic.started_year }}",
   "address": {
     "@type": "PostalAddress",
@@ -25,6 +25,12 @@
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       "opens": "09:00",
+      "closes": "13:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "14:00",
       "closes": "19:00"
     },
     {
@@ -37,7 +43,8 @@
   "sameAs": [
     {{ site.data.clinic.naver_blog | jsonify }},
     {{ site.data.clinic.naver_clip | jsonify }},
-    {{ site.data.clinic.instagram | jsonify }}
+    {{ site.data.clinic.instagram | jsonify }},
+    {{ site.data.clinic.naver_map | jsonify }}
   ],
   "knowsAbout": [
     "한의학", "침", "약침", "추나", "근골격계 통증", "소화기 증상", "자율신경 관련 증상", "두통", "어지럼", "수면 건강", "여성 건강"
