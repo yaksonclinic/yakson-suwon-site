@@ -225,6 +225,32 @@ image: /assets/img/og-yakson.png
   </div>
 </section>
 
+<section class="section soft" aria-labelledby="pulse-intro-title">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">PULSE DIAGNOSIS</span><h2 id="pulse-intro-title">환자의 이야기를 충분히 듣고,<br>맥을 세심하게 살핍니다.</h2></div>
+      <p>약손한의원은 맥진을 중요한 진찰 과정으로 생각합니다. 식사와 수면, 소화, 피로와 스트레스 등 생활 상태와 다른 진찰 내용을 함께 살펴봅니다.</p>
+    </div>
+    <div class="cards clinic-cards">
+      <article class="card">
+        <img src="{{ '/assets/img/pulse/pulse-location.jpg' | relative_url }}" alt="촌 관 척 위치를 설명하는 맥진 안내 이미지" style="width:100%;height:auto;border-radius:12px" loading="lazy">
+        <h3>촌·관·척을 나누어 살핍니다.</h3>
+        <p>손목의 촌(寸)·관(關)·척(尺)을 나누어 맥의 특징을 살펴봅니다.</p>
+      </article>
+      <article class="card">
+        <img src="{{ '/assets/img/pulse/pulse-pattern.jpg' | relative_url }}" alt="맥의 깊이와 속도 힘 긴장도를 설명하는 맥진 안내 이미지" style="width:100%;height:auto;border-radius:12px" loading="lazy">
+        <h3>맥의 여러 특징을 관찰합니다.</h3>
+        <p>맥의 빠르기뿐 아니라 깊이, 힘, 긴장도 등 여러 특징을 함께 관찰합니다.</p>
+      </article>
+      <article class="card">
+        <h3>환자분이 이해할 수 있도록 설명합니다.</h3>
+        <p>맥진과 문진, 다른 진찰 내용을 종합하여 설명하고, 필요할 때에는 이전 진료 때의 맥과 현재의 맥을 비교합니다.</p>
+        <a class="card-link" href="{{ '/about/' | relative_url }}">원장님의 맥진과 진료철학 자세히 보기 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section soft">
   <div class="container facts-band">
     <div class="fact-panel">
