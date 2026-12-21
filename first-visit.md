@@ -29,9 +29,7 @@ description: "수원 우만동 약손한의원 초진 안내. 방문 전 전화 
     <li>기존 검사 결과나 진단서가 있다면 관련 자료</li>
     <li>현재 복용 중인 약과 알레르기 등 진료에 필요한 정보</li>
   </ul>
-  <h2>바로 진료받아야 할 응급 증상이 있다면</h2>
-  <p>갑작스러운 마비, 심한 흉통, 호흡곤란, 의식 변화 등 응급 상황이 의심되면 한의원 방문보다 119 또는 응급의료기관의 즉각적인 평가를 우선해 주세요.</p>
-  <h2>전화로 먼저 확인해 주세요</h2>
+  <h2>방문이 궁금하시면 편하게 문의해 주세요</h2>
   <p>이 홈페이지에는 온라인 예약 확정 기능이 없습니다. 진료 일정과 방문 가능 여부는 전화로 확인해 주세요.</p>
   <p><a class="button" href="{{ site.data.clinic.phone_uri }}">{{ site.data.clinic.phone }} 전화 문의</a></p>
 </div><aside class="side-card"><h3>약손한의원 방문 정보</h3><p>{{ site.data.clinic.address }}</p><p>평일 {{ site.data.clinic.hours.weekday }} (접수마감 {{ site.data.clinic.hours.reception_close }})</p><p>토요일 {{ site.data.clinic.hours.saturday }}</p><p>일요일·공휴일 휴진</p><a href="{{ '/faq/' | relative_url }}">자주 묻는 질문 →</a></aside></div></section>
