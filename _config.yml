@@ -8,6 +8,9 @@ timezone: Asia/Seoul
 url: "https://yaksonclinic.github.io"
 baseurl: "/yakson-suwon-site"
 
+# Optional privacy-conscious aggregate statistics (GoatCounter account subdomain; empty = off).
+analytics_account: ""
+
 permalink: /health/:title/
 markdown: kramdown
 collections:
@@ -34,6 +37,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - CONTENT_PLAN.md
+  - ANALYTICS_SETUP.md
   - _drafts
 
 defaults:
