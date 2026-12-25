@@ -1,0 +1,9 @@
+<div id="clinic-analytics" data-account="{{ site.analytics_account | escape }}" hidden>
+  <div id="clinic-analytics-prompt" hidden role="region" aria-label="방문 통계 선택" style="position:fixed;bottom:max(8px, env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1100;width:min(calc(100% - 24px),540px);padding:14px;background:#fff;border:1px solid #bbcfc4;border-radius:12px;box-shadow:0 4px 20px #173f3b26;color:#233d32;font-size:14px">
+    <strong>홈페이지 이용 통계</strong>
+    <p style="margin:4px 0 10px">방문 및 버튼 이용 횟수만 집계합니다. 설문 답변·점수·증상 종류는 전송하지 않습니다. 동의하지 않아도 모든 기능을 이용할 수 있습니다.</p>
+    <details style="margin-bottom:10px"><summary>통계 처리 안내</summary><p>동의 시 GoatCounter(유럽 서버)가 기본 접속 정보(IP·브라우저)를 일시 처리하여 방문 횟수를 집계합니다. 개별 설문 내용, 페이지 주소 및 검색어를 보내지 않습니다. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">서비스 개인정보 안내</a></p></details>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="clinic-analytics-allow" class="button">통계 동의</button><button type="button" id="clinic-analytics-deny" class="button secondary">동의 안 함</button></div>
+  </div>
+  <p style="text-align:center;margin:10px 0 85px;font-size:13px"><button type="button" id="clinic-analytics-settings" class="button secondary">방문 통계 설정</button></p>
+</div>
