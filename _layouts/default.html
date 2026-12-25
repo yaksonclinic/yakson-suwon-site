@@ -20,19 +20,23 @@
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 
   <nav class="mobile-bottom-bar" aria-label="약손한의원 빠른 메뉴">
-  <a href="https://map.naver.com/p/search/%EC%95%BD%EC%86%90%ED%95%9C%EC%9D%98%EC%9B%90/place/12851356"
+  <a class="bar-location" href="{{ '/location/' | relative_url }}">
+    <span class="mobile-bar-icon" aria-hidden="true">↗</span>
+    <span>오시는 길</span>
+  </a>
+  <a class="bar-place" href="https://map.naver.com/p/search/%EC%95%BD%EC%86%90%ED%95%9C%EC%9D%98%EC%9B%90/place/12851356"
      target="_blank"
      rel="noopener">
     <span class="mobile-bar-icon">N</span>
     <span>플레이스</span>
   </a>
 
-  <a href="{{ site.data.clinic.phone_uri }}">
+  <a class="bar-call" href="{{ site.data.clinic.phone_uri }}">
     <span class="mobile-bar-icon">☎</span>
     <span>진료 문의</span>
   </a>
 
-  <a href="{{ site.data.clinic.naver_blog }}"
+  <a class="bar-blog" href="{{ site.data.clinic.naver_blog }}"
      target="_blank"
      rel="noopener">
     <span class="mobile-bar-icon">B</span>

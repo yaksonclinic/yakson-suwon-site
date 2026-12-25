@@ -42,7 +42,14 @@ jobs:
                   const response = await page.goto(url);
                   if (!response.ok()) throw Error(url + ': ' + response.status());
                   if (await page.locator('main h1').count() !== 1) throw Error(url + ': missing or duplicate h1');
+                  if (!(await page.locator('#site-nav').isVisible())) throw Error('Hidden primary navigation at ' + width);
                   if (route === '') {
+                    if (await page.locator('.home-quick-topics a').count() !== 4) throw Error('Missing symptom shortcuts');
+                    for (const action of await page.locator('.home-actions a').all()) {
+                      const rect = await action.boundingBox();
+                      if (!rect || rect.height < 44 || rect.y + rect.height > 640) throw Error('Primary action not in first view at ' + width);
+                    }
+                    if (width <= 768 && await page.locator('.mobile-bottom-bar a').count() !== 4) throw Error('Missing mobile action');
                     const entries = page.locator('#naver-blog .post-card');
                     if (await entries.count() !== 6) throw Error('Expected six RSS cards');
                     for (const href of await entries.evaluateAll(a => a.map(x => x.href))) {

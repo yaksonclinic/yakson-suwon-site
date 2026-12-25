@@ -36,23 +36,31 @@ image: /assets/img/og-yakson.png
   }
 </style>
 
-<section class="hero">
+<section class="hero home-hero" aria-labelledby="home-title">
   <div class="container hero-inner">
-    <div>
-      <span class="eyebrow">SUWON · UMAN-DONG</span>
-      <h1>반복되는 통증과 몸의 불편,<br><em>어디서부터 살펴야 할지</em><br>고민이신가요?</h1>
-      <p class="lead">수원 우만동 약손한의원은 목·어깨·허리 통증부터 소화불편, 수면·스트레스 등 일상의 증상을 상담합니다. 증상이 시작된 시기와 생활 상태를 함께 살피고, 현재 상태에 맞는 진료 방향을 안내합니다.</p>
-      <div class="hero-actions">
-        <a class="button" href="{{ site.data.clinic.phone_uri }}">전화로 진료 문의하기</a>
-        <a class="button secondary" href="{{ '/first-visit/' | relative_url }}">첫 방문 안내 보기</a>
+    <div class="home-hero-copy">
+      <span class="eyebrow">수원 팔달구 우만동 · 2017년 개원</span>
+      <h1 id="home-title">몸의 불편함,<br><em>맥과 생활을 함께 살핍니다.</em></h1>
+      <p class="lead">목·어깨·허리 통증, 소화불편, 수면·스트레스까지. 환자분의 이야기를 듣고 맥진과 문진을 함께 살펴 진료 방향을 안내합니다.</p>
+      <div class="hero-actions home-actions">
+        <a class="button home-call" href="{{ site.data.clinic.phone_uri }}">전화로 진료 문의 <span aria-hidden="true">↗</span></a>
+        <a class="button home-treatment" href="{{ '/treatment/' | relative_url }}">전체 진료 안내 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-quick-topics" aria-label="증상별 진료 바로가기">
+        <a class="topic-pain" href="{{ '/clinic/pain/' | relative_url }}">목·허리·관절 통증 <span aria-hidden="true">→</span></a>
+        <a class="topic-digestive" href="{{ '/clinic/digestive/' | relative_url }}">소화기 불편 <span aria-hidden="true">→</span></a>
+        <a class="topic-sleep" href="{{ '/clinic/sleep-stress/' | relative_url }}">수면·스트레스 <span aria-hidden="true">→</span></a>
+        <a class="topic-women" href="{{ '/clinic/women/' | relative_url }}">여성 건강 <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="hero-card" aria-label="약손한의원 핵심 안내">
-      <span class="seal">藥手</span>
-      <p>수원 팔달구 우만동</p>
-      <strong>통증부터 일상의 불편까지<br>증상과 상태를 살펴 진료합니다.</strong>
-      <p>침 · 약침 · 부항 · 한약 등 한의학적 진료</p>
-    </div>
+    <a class="home-doctor" href="{{ '/about/' | relative_url }}">
+      <img src="{{ '/assets/img/director.jpg' | relative_url }}" alt="강민정 약손한의원 대표원장" fetchpriority="high">
+      <div class="home-doctor-copy">
+        <small>약손한의원 대표원장</small>
+        <strong>강민정 원장</strong>
+        <span>맥진과 진료철학 알아보기 →</span>
+      </div>
+    </a>
   </div>
 </section>
 
