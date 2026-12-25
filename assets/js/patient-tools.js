@@ -39,6 +39,7 @@
     form.hidden = true;
     result.hidden = false;
     result.focus();
+    document.dispatchEvent(new Event('clinic:check-completed'));
   });
   document.getElementById('check-reset').addEventListener('click', () => {
     form.reset(); result.hidden = true; form.hidden = false;
