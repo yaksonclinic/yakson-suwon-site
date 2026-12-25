@@ -57,6 +57,13 @@ jobs:
                     await page.locator('#symptom-clear').click();
                     if (await page.locator('#symptom-cards .symptom-card:visible').count() !== 12) throw Error('Symptom reset failed');
                     if (await page.locator('.home-clip-card').count() !== 3) throw Error('Missing home clip links');
+                    const contentOrder = await page.locator('#home-health-columns, #naver-blog, #home-naver-clips').evaluateAll(sections => sections.map(x => x.id).join(','));
+                    const expectedOrder = width <= 768 ? 'naver-blog,home-naver-clips,home-health-columns' : 'home-health-columns,naver-blog,home-naver-clips';
+                    if (contentOrder !== expectedOrder) throw Error('Incorrect home content order at ' + width + ': ' + contentOrder);
+                    if (await page.locator('#home-health-columns .post-card').count() !== 6) throw Error('Missing health column cards');
+                    const positions = await page.locator('#home-health-columns, #naver-blog, #home-naver-clips').evaluateAll(sections => sections.map(x => x.getBoundingClientRect().top));
+                    if (positions.some((y, i) => i > 0 && y <= positions[i-1])) throw Error('Home sections out of visual order');
+
                     const entries = page.locator('#naver-blog .post-card');
                     if (await entries.count() !== 6) throw Error('Expected six RSS cards');
                     for (const href of await entries.evaluateAll(a => a.map(x => x.href))) {

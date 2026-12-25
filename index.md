@@ -227,12 +227,12 @@ image: /assets/img/og-yakson.png
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="home-health-columns" aria-labelledby="home-health-columns-title">
   <div class="container">
     <div class="section-head">
   <div>
     <span class="eyebrow">HEALTH COLUMN</span>
-    <h2>약손한의원<br>건강칼럼</h2>
+    <h2 id="home-health-columns-title">약손한의원<br>건강칼럼</h2>
   </div>
   <p>진료실에서 자주 설명드리는 건강 주제를 이해하기 쉽게 한 편씩 정리합니다.</p>
 </div>
@@ -269,7 +269,7 @@ image: /assets/img/og-yakson.png
   </div>
 </section>
 
-<section class="section home-clips" aria-labelledby="home-clips-title">
+<section class="section home-clips" id="home-naver-clips" aria-labelledby="home-clips-title">
   <div class="container">
     <div class="section-head"><div><h2 id="home-clips-title">한의사가 알려주는 건강관리</h2><p>최신 네이버 클립을 홈페이지에서 확인하세요.</p></div><a class="button secondary" href="{{ '/health-videos/' | relative_url }}">건강영상 전체 보기 →</a></div>
     <div class="home-clip-grid">
@@ -283,6 +283,26 @@ image: /assets/img/og-yakson.png
     </div>
   </div>
 </section>
+
+<script>
+(() => {
+  const columns = document.getElementById('home-health-columns');
+  const blog = document.getElementById('naver-blog');
+  const clips = document.getElementById('home-naver-clips');
+  if (!columns || !blog || !clips) return;
+  const mobile = window.matchMedia('(max-width: 768px)');
+  const arrange = () => {
+    if (mobile.matches) {
+      if (clips.nextElementSibling !== columns) clips.after(columns);
+    } else if (columns.nextElementSibling !== blog) {
+      blog.before(columns);
+    }
+  };
+  arrange();
+  if (mobile.addEventListener) mobile.addEventListener('change', arrange);
+  else mobile.addListener(arrange);
+})();
+</script>
 
 <section class="section soft">
   <div class="container">
