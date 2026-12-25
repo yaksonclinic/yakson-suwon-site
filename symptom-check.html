@@ -7,7 +7,10 @@ description: "간단한 3문항으로 현재 불편한 증상과 기간을 정�
 <section class="page-hero symptom-check-hero"><div class="container"><h1>내원 전, 내 증상 정리하기</h1><p>세 가지 질문에 답하고, 내원 시 어떤 이야기를 전하면 좋을지 정리해 보세요.</p></div></section>
 <section class="section symptom-check-section" aria-labelledby="check-title">
   <div class="container check-wrap">
-    <h2 id="check-title">간단한 3문항</h2>
+    <nav class="topic-more" aria-label="증상별 5문항 체크"><h2>증상별로 더 자세히 정리하기</h2><div class="home-quick-topics home-check-topics">
+      {% for topic in site.data.symptom_guides %}<a class="check-tile tone-{{ topic.color | escape }}" href="{{ '/symptom-check/' | append: topic.key | append: '/' | relative_url }}"><strong>{{ topic.short | escape }}</strong><span aria-hidden="true">→</span></a>{% endfor %}
+    </div></nav>
+    <h2 id="check-title" style="margin-top:28px">공통 3문항</h2>
     <p class="check-note">진단이나 치료 효과를 판단하는 검사가 아닙니다. 답변은 서버에 전송하거나 저장하지 않습니다.</p>
     <p id="check-loading">질문이 표시되지 않으면 잠시 후 새로고침하거나 <a href="{{ '/treatment/' | relative_url }}">전체 진료 안내</a>를 확인해 주세요.</p>
     <form id="symptom-check-form" hidden autocomplete="off">

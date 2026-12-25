@@ -1,0 +1,98 @@
+[
+  {
+    "key": "autonomic",
+    "title": "자율신경 관련 증상",
+    "short": "자율신경",
+    "color": "mint",
+    "desc": "두근거림·어지럼·땀이나 소화 변화가 신경 쓰일 때",
+    "clinic": "sleep-stress",
+    "source": "https://medlineplus.gov/autonomicnervoussystemdisorders.html",
+    "sourceName": "MedlinePlus · 자율신경계 질환",
+    "qs": [
+      "평소와 달리 가슴이 두근거리는 때가 있었나요?",
+      "앉았다 일어서거나 오래 서 있을 때 어지러운 느낌이 있었나요?",
+      "덥거나 춥게 느껴지는 정도 또는 땀의 양이 달라져 불편했나요?",
+      "식사 후 소화가 불편하거나 배변 양상이 달라져 신경 쓰였나요?"
+    ]
+  },
+  {
+    "key": "digestion",
+    "title": "소화불량 증상",
+    "short": "소화불량",
+    "color": "amber",
+    "desc": "더부룩함·명치 불편·조금만 먹어도 배부를 때",
+    "clinic": "digestive",
+    "source": "https://www.niddk.nih.gov/health-information/digestive-diseases/indigestion-dyspepsia/symptoms-causes",
+    "sourceName": "미국 NIDDK · 소화불량의 증상과 원인",
+    "qs": [
+      "식사 후 속이 더부룩해서 평소 활동이 불편했나요?",
+      "평소보다 적은 양을 먹고도 금방 배부른 느낌이 있었나요?",
+      "명치 부근이 아프거나 화끈거려 신경 쓰였나요?",
+      "배가 불러오거나 트림·메스꺼움으로 식사가 불편했나요?"
+    ]
+  },
+  {
+    "key": "menopause",
+    "title": "갱년기 관련 증상",
+    "short": "갱년기",
+    "color": "rose",
+    "desc": "열감·수면·기분·생리 변화가 불편할 때",
+    "clinic": "women",
+    "source": "https://www.nhs.uk/conditions/menopause-and-perimenopause/symptoms/",
+    "sourceName": "영국 NHS · 갱년기 전후의 증상",
+    "qs": [
+      "얼굴이나 상체에 갑자기 열이 오르거나 땀이 나서 불편했나요?",
+      "밤에 잠이 깨거나 잠을 충분히 자지 못했다고 느꼈나요?",
+      "평소보다 기분 변화나 예민함이 잦아 신경 쓰였나요?",
+      "생리 주기나 양의 변화 또는 생식기 불편이 신경 쓰였나요?"
+    ]
+  },
+  {
+    "key": "sleep",
+    "title": "불면·수면 불편",
+    "short": "불면증",
+    "color": "blue",
+    "desc": "잠이 잘 들지 않거나 자꾸 깨고 낮에도 피곤할 때",
+    "clinic": "sleep-stress",
+    "source": "https://www.nhlbi.nih.gov/health/insomnia/symptoms",
+    "sourceName": "미국 NHLBI · 불면 관련 증상",
+    "qs": [
+      "잠자리에 누운 뒤 잠이 들기까지 오래 걸려 불편했나요?",
+      "밤중에 깨어 다시 잠들기 어려웠나요?",
+      "원하는 시간보다 일찍 깨어 더 자지 못했나요?",
+      "낮에 피곤하거나 집중하기 어려워 일상에 영향을 받았나요?"
+    ]
+  },
+  {
+    "key": "rhinitis",
+    "title": "비염·기침 관련 증상",
+    "short": "비염·기침",
+    "color": "teal",
+    "desc": "코막힘·콧물·재채기·기침이 반복될 때",
+    "clinic": "rhinitis-respiratory",
+    "source": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+    "sourceName": "영국 NHS · 알레르기 비염의 증상",
+    "qs": [
+      "코가 막혀 숨쉬기나 잠자기가 불편했나요?",
+      "콧물이 흐르거나 재채기가 반복되어 신경 쓰였나요?",
+      "코 또는 눈이 가렵거나 눈물이 나는 일이 있었나요?",
+      "기침 때문에 대화하거나 잠자는 데 불편했나요?"
+    ]
+  },
+  {
+    "key": "pain",
+    "title": "반복되는 통증",
+    "short": "만성통증",
+    "color": "sand",
+    "desc": "목·허리·관절이 반복해서 아프고 일상이 불편할 때",
+    "clinic": "pain",
+    "source": "https://medlineplus.gov/chronicpain.html",
+    "sourceName": "MedlinePlus · 만성통증",
+    "qs": [
+      "같은 부위가 반복해서 아프거나 뻐근했나요?",
+      "움직이거나 오래 같은 자세를 유지할 때 통증이 신경 쓰였나요?",
+      "통증 때문에 걷기·일·집안일 등 평소 활동을 줄였나요?",
+      "통증 때문에 쉬거나 잠자는 데 불편을 느꼈나요?"
+    ]
+  }
+]
