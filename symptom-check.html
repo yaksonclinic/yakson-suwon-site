@@ -1,0 +1,57 @@
+---
+layout: default
+permalink: /symptom-check/
+title: "내원 전 증상 정리 | 수원 약손한의원"
+description: "간단한 3문항으로 현재 불편한 증상과 기간을 정리하고 약손한의원의 관련 진료 안내를 확인하세요."
+---
+<section class="page-hero symptom-check-hero"><div class="container"><h1>내원 전, 내 증상 정리하기</h1><p>세 가지 질문에 답하고, 내원 시 어떤 이야기를 전하면 좋을지 정리해 보세요.</p></div></section>
+<section class="section symptom-check-section" aria-labelledby="check-title">
+  <div class="container check-wrap">
+    <h2 id="check-title">간단한 3문항</h2>
+    <p class="check-note">진단이나 치료 효과를 판단하는 검사가 아닙니다. 답변은 서버에 전송하거나 저장하지 않습니다.</p>
+    <form id="symptom-check-form" hidden autocomplete="off">
+      <fieldset><legend>1. 어떤 불편이 가장 신경 쓰이나요?</legend>
+        <div class="check-options">
+          <label><input type="radio" name="topic" value="pain" required> 목·어깨·허리·관절 통증</label>
+          <label><input type="radio" name="topic" value="digestive"> 소화·속 불편</label>
+          <label><input type="radio" name="topic" value="sleep-stress"> 수면·두근거림·스트레스</label>
+          <label><input type="radio" name="topic" value="rhinitis-respiratory"> 비염·기침·호흡기 불편</label>
+          <label><input type="radio" name="topic" value="women"> 생리·갱년기 등 여성 건강</label>
+          <label><input type="radio" name="topic" value="children"> 소아·성장</label>
+          <label><input type="radio" name="topic" value="tonic"> 피로·체력</label>
+          <label><input type="radio" name="topic" value="other"> 그 외 / 잘 모르겠어요</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>2. 언제부터 불편하셨나요?</legend>
+        <div class="check-options">
+          <label><input type="radio" name="duration" required value="최근 며칠"> 최근 며칠</label>
+          <label><input type="radio" name="duration" value="몇 주 전부터"> 몇 주 전부터</label>
+          <label><input type="radio" name="duration" value="몇 달 이상 반복됨"> 몇 달 이상 반복됨</label>
+          <label><input type="radio" name="duration" value="잘 모르겠음"> 잘 모르겠어요</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>3. 일상에서 어떤 점이 가장 불편하신가요?</legend>
+        <div class="check-options">
+          <label><input type="radio" name="impact" required value="일·활동·집중"> 일·활동·집중</label>
+          <label><input type="radio" name="impact" value="식사·소화"> 식사·소화</label>
+          <label><input type="radio" name="impact" value="수면·휴식"> 수면·휴식</label>
+          <label><input type="radio" name="impact" value="그 외 / 아직 큰 지장 없음"> 그 외 / 아직 큰 지장 없음</label>
+        </div>
+      </fieldset>
+      <button class="button check-submit" type="submit">내 증상 정리 결과 보기 →</button>
+    </form>
+    <noscript><p>질문 기능을 사용하려면 자바스크립트를 켜 주세요. <a href="{{ '/treatment/' | relative_url }}">전체 진료 안내 보기</a></p></noscript>
+    <section id="symptom-check-result" class="check-result" aria-labelledby="check-result-title" tabindex="-1" hidden>
+      <h2 id="check-result-title">나의 내원 전 증상 정리</h2>
+      <dl><dt>주로 불편한 증상</dt><dd id="check-topic"></dd><dt>지속 기간</dt><dd id="check-duration"></dd><dt>일상에서 불편한 점</dt><dd id="check-impact"></dd></dl>
+      <p>내원하시면 이 내용을 한의사에게 편하게 말씀해 주세요. 진찰 후 현재 상태에 맞는 진료 방향을 안내합니다.</p>
+      <div class="check-result-actions"><a class="button" href="{{ site.data.clinic.phone_uri }}">전화로 진료 문의하기</a><a class="button secondary" href="{{ site.data.clinic.naver_map | escape }}">네이버 플레이스 보기</a><a class="button secondary" id="check-clinic-link" href="{{ '/treatment/' | relative_url }}">관련 진료 안내 →</a><button class="button secondary" type="button" id="check-reset">다시 답하기</button></div>
+      <p class="check-note">선택 내용은 의학적 진단 결과가 아닙니다. 네이버 플레이스나 전화로 답변이 전달되지 않습니다.</p>
+    </section>
+    <div hidden id="check-links">
+      {% assign topics = "pain,digestive,sleep-stress,rhinitis-respiratory,women,children,tonic" | split: "," %}
+      {% for topic in topics %}<a data-topic="{{ topic }}" href="{{ '/clinic/' | append: topic | append: '/' | relative_url }}"></a>{% endfor %}
+      <a data-topic="other" href="{{ '/treatment/' | relative_url }}"></a>
+    </div>
+  </div>
+</section>

@@ -37,7 +37,7 @@ jobs:
             try {
               for (const width of [360, 390, 768, 1280, 1440]) {
                 const page = await browser.newPage({viewport:{width,height:900}});
-                for (const route of ['', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/', 'health-videos/']) {
+                for (const route of ['', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/', 'health-videos/', 'symptom-check/']) {
                   const url = 'http://localhost:8765/yakson-suwon-site/' + route;
                   const response = await page.goto(url);
                   if (!response.ok()) throw Error(url + ': ' + response.status());
@@ -50,6 +50,13 @@ jobs:
                       if (!rect || rect.height < 44 || rect.y + rect.height > 640) throw Error('Primary action not in first view at ' + width);
                     }
                     if (width <= 768 && await page.locator('.mobile-bottom-bar a').count() !== 4) throw Error('Missing mobile action');
+                    if (await page.locator('#symptom-cards .symptom-card').count() !== 12) throw Error('Missing clinic guides');
+                    const query = page.locator('#symptom-query');
+                    await query.fill('비염');
+                    if (await page.locator('#symptom-cards .symptom-card:visible').count() !== 1) throw Error('Symptom search did not filter');
+                    await page.locator('#symptom-clear').click();
+                    if (await page.locator('#symptom-cards .symptom-card:visible').count() !== 12) throw Error('Symptom reset failed');
+                    if (await page.locator('.home-clip-card').count() !== 3) throw Error('Missing home clip links');
                     const entries = page.locator('#naver-blog .post-card');
                     if (await entries.count() !== 6) throw Error('Expected six RSS cards');
                     for (const href of await entries.evaluateAll(a => a.map(x => x.href))) {
@@ -62,6 +69,17 @@ jobs:
                     }
                   }
                   if (await page.locator('#site-nav a[href$="/first-visit/"]').count() !== 0) throw Error('Redundant first visit tab still present');
+                  if (route === 'symptom-check/') {
+                    await page.locator('input[name="topic"][value="digestive"]').check();
+                    await page.locator('input[name="duration"]').first().check();
+                    await page.locator('input[name="impact"]').first().check();
+                    await page.locator('.check-submit').click();
+                    if (!(await page.locator('#symptom-check-result').isVisible())) throw Error('No questionnaire result');
+                    if (!(await page.locator('#check-topic').textContent()).includes('소화')) throw Error('Wrong questionnaire summary');
+                    if (!(await page.locator('#check-clinic-link').getAttribute('href')).endsWith('/clinic/digestive/')) throw Error('Wrong questionnaire destination');
+                    await page.locator('#check-reset').click();
+                    if (!(await page.locator('#symptom-check-form').isVisible())) throw Error('Questionnaire reset failed');
+                  }
                   if (route === 'health-videos/') {
                     if (await page.locator('main iframe[src^="https://clip-viewer.naver.com/oembed/"]').count() !== 3) throw Error('Missing Naver Clip player');
                     if (await page.locator('main a[href="https://clip.naver.com/@yakson17"]').count() < 1) throw Error('Missing official Naver Clip channel');

@@ -304,3 +304,68 @@
   .home-doctor-copy strong{font-size:19px}
   .home-doctor-copy span{font-size:12px}
 }
+
+/* Symptom navigation and pre-visit questions */
+[hidden]{display:none!important}
+.home-check-promo{padding:30px 0 0}
+.home-check-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid #d5e4da;background:#e9f3eb;border-radius:18px;padding:22px 27px}
+.home-check-kicker{font-size:12px;color:#235a42;font-weight:800}
+.home-check-inner h2{font-size:22px;line-height:1.35;margin:4px 0 6px;letter-spacing:-.035em}
+.home-check-inner p{margin:0;font-size:14px;color:#40564c}
+.home-check-button{background:#20563f;gap:14px;border-radius:12px;white-space:nowrap}
+#symptom-finder{scroll-margin-top:100px;padding-top:65px}
+.symptom-search{margin:0 0 18px;padding:16px 20px;background:#f2f6f1;border:1px solid #d8e5da;border-radius:14px}
+.symptom-search label{display:block;font-weight:800;font-size:15px;color:#204b39;margin-bottom:8px}
+.symptom-search-row{display:flex;gap:9px}
+.symptom-search-row input{width:100%;min-width:0;flex:1;font:inherit;font-size:16px;background:#fff;border:1px solid #a3b8aa;border-radius:10px;min-height:46px;padding:9px 13px;color:#203c32}
+.symptom-search-row button{border:1px solid #9db3a5;background:#fff;color:#274c3c;border-radius:10px;min-height:46px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+.symptom-search-status{font-size:13px;color:#52675a;margin:8px 0 0}
+#symptom-finder .symptom-card{min-height:180px;padding:20px;border:1px solid #d5e0d7;border-top:4px solid #4f785f;transition:background .15s,box-shadow .15s}
+#symptom-finder .symptom-card:nth-child(4n+2){border-top-color:#b78a4a}
+#symptom-finder .symptom-card:nth-child(4n+3){border-top-color:#a46d7c}
+#symptom-finder .symptom-card:nth-child(4n+4){border-top-color:#6482ad}
+#symptom-finder .symptom-card h3{margin:0 0 10px;font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+#symptom-finder .symptom-card p{font-size:14px;line-height:1.6}
+#symptom-finder .symptom-card .card-link{justify-content:space-between;gap:10px;padding-top:15px;font-size:14px}
+#symptom-finder .symptom-card:hover{background:#f3f8f4;box-shadow:0 6px 20px rgba(28,51,43,.1)}
+#symptom-empty a{text-decoration:underline;color:#245742;font-weight:800}
+.home-clips .section-head p{margin-top:12px}
+.home-clip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.home-clip-card{display:flex;align-items:center;gap:12px;min-height:108px;border:1px solid #cbded0;background:#f5faf5;border-radius:16px;padding:16px;color:#244b38}
+.home-clip-card strong{display:block;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.home-clip-card time{display:block;color:#586e60;font-size:12px;margin-top:6px}
+.home-clip-play{flex:none;display:grid;place-items:center;background:#256443;color:#fff;width:36px;height:36px;border-radius:50%;font-size:13px}
+.home-clip-arrow{margin-left:auto;font-weight:800;flex:none}
+.home-clip-card:hover{background:#e5f1e7}
+.health-video-player[id]{scroll-margin-top:115px}
+.symptom-check-hero{padding:40px 0 30px}
+.symptom-check-section{padding:38px 0 80px}
+.check-wrap{max-width:760px}
+.check-wrap h2{font-size:24px;margin:0 0 10px}
+.check-note{font-size:14px;color:#52675a;margin:0 0 20px;line-height:1.6}
+#symptom-check-form fieldset{border:1px solid #d5e0d7;background:#fff;border-radius:16px;padding:16px;margin:0 0 20px;min-width:0}
+#symptom-check-form legend{font-weight:800;font-size:16px;padding:0 6px;color:#254a39}
+.check-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.check-options label{display:flex;align-items:center;gap:8px;cursor:pointer;border:1px solid #d7e3da;border-radius:10px;background:#f7faf7;padding:10px;min-height:46px;font-size:14px;line-height:1.4}
+.check-options input{accent-color:#256443;width:18px;height:18px;flex:none;margin:0}
+.check-options label:has(input:checked){background:#e0eee4;border-color:#33704b}
+.check-submit{border:0;cursor:pointer;width:100%;border-radius:12px;font-size:16px;min-height:52px}
+.check-result{border:1px solid #d3e0d6;border-radius:18px;background:#f0f7f0;padding:24px}
+.check-result dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;border-top:1px solid #d4e1d6;border-bottom:1px solid #d4e1d6;padding:16px 0}
+.check-result dt{font-size:14px;color:#48614f}.check-result dd{margin:0;font-weight:750}
+.check-result-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}
+.check-result-actions .button{border-radius:10px;font-size:14px;line-height:1.4;text-align:center;cursor:pointer;padding:10px}
+.symptom-card:focus-visible,.home-clip-card:focus-visible,.home-check-button:focus-visible,.check-wrap :focus-visible{outline:3px solid #986023;outline-offset:3px}
+@media(max-width:900px){.home-clip-grid{grid-template-columns:1fr}.home-clip-card{min-height:80px}}
+@media(max-width:620px){.home-check-promo{padding-top:16px}.home-check-inner{padding:18px;flex-direction:column;align-items:stretch;gap:12px}.home-check-inner h2{font-size:20px}.home-check-button{justify-content:space-between}
+  #symptom-finder{padding-top:38px;scroll-margin-top:12px}
+  #symptom-finder .symptom-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #symptom-finder .symptom-card{padding:12px;min-height:0}
+  #symptom-finder .symptom-card h3{font-size:16px}
+  #symptom-finder .symptom-card p{font-size:12.5px}
+  #symptom-finder .symptom-card .card-link{font-size:12px}
+  .symptom-search{padding:13px}
+  .symptom-check-hero{padding:28px 0 22px}.symptom-check-section{padding:25px 0 50px}
+  .check-options{grid-template-columns:1fr}
+  .check-result{padding:18px}.check-result-actions{grid-template-columns:1fr}
+}
