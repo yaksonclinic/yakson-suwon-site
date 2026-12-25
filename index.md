@@ -46,11 +46,11 @@ image: /assets/img/og-yakson.png
         <a class="button home-call" href="{{ site.data.clinic.phone_uri }}">전화로 진료 문의 <span aria-hidden="true">↗</span></a>
         <a class="button home-treatment" href="{{ '/treatment/' | relative_url }}">전체 진료 안내 <span aria-hidden="true">→</span></a>
       </div>
-      <div class="home-quick-topics" aria-label="증상별 진료 바로가기">
-        <a class="topic-pain" href="{{ '/clinic/pain/' | relative_url }}">목·허리·관절 통증 <span aria-hidden="true">→</span></a>
-        <a class="topic-digestive" href="{{ '/clinic/digestive/' | relative_url }}">소화기 불편 <span aria-hidden="true">→</span></a>
-        <a class="topic-sleep" href="{{ '/clinic/sleep-stress/' | relative_url }}">수면·스트레스 <span aria-hidden="true">→</span></a>
-        <a class="topic-women" href="{{ '/clinic/women/' | relative_url }}">여성 건강 <span aria-hidden="true">→</span></a>
+      <div class="home-check-heading"><strong>증상별 5문항 체크</strong><span>나의 불편 정리하기</span></div>
+      <div class="home-quick-topics home-check-topics" aria-label="증상별 체크 바로가기">
+        {% for topic in site.data.symptom_guides %}
+        <a class="check-tile tone-{{ topic.color | escape }}" href="{{ '/symptom-check/' | append: topic.key | append: '/' | relative_url }}"><span><strong>{{ topic.short | escape }}</strong><small>증상 체크</small></span><span aria-hidden="true">→</span></a>
+        {% endfor %}
       </div>
     </div>
     <a class="home-doctor" href="{{ '/about/' | relative_url }}">
@@ -76,7 +76,7 @@ image: /assets/img/og-yakson.png
 
 <section class="home-check-promo" aria-labelledby="home-check-title">
   <div class="container home-check-inner">
-    <div><span class="home-check-kicker">내원 전 3문항</span><h2 id="home-check-title">어떤 증상으로 진료받을지 고민되시나요?</h2><p>간단한 질문으로 불편한 증상을 정리하고 관련 진료 안내를 확인하세요.</p></div>
+    <div><span class="home-check-kicker">어떤 분야인지 모르겠다면</span><h2 id="home-check-title">내원 전 공통 증상 정리</h2><p>간단한 3문항으로 불편한 증상을 정리하고 관련 진료 안내를 확인하세요.</p></div>
     <a class="button home-check-button" href="{{ '/symptom-check/' | relative_url }}">내 증상 정리하기 <span aria-hidden="true">→</span></a>
   </div>
 </section>

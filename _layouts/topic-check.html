@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{% assign topic = site.data.symptom_guides | where: "key", page.topic | first %}
+<section class="page-hero topic-check-hero">
+  <div class="container">
+    <p class="topic-breadcrumb"><a href="{{ '/' | relative_url }}">홈</a> · 증상별 체크</p>
+    <h1>{{ topic.title | escape }} 체크</h1>
+    <p>{{ topic.desc | escape }}. 최근 불편했던 경험을 정리해 보세요.</p>
+  </div>
+</section>
+<section class="section topic-check-section">
+  <div class="container topic-check-wrap">
+    <div class="topic-check-panel">
+      <p class="check-note">5문항 · 진료 전 증상 정리용으로 자체 구성한 질문이며, 검증된 검사 척도나 진단을 대신하지 않습니다. 결과에 따라 질환 유무나 원인을 판단하지 않습니다. 답변은 저장·전송하지 않습니다.</p>
+      <p id="topic-load-note">질문이 나타나지 않으면 새로고침하거나 <a href="{{ '/treatment/' | relative_url }}">진료 안내</a>를 확인하세요.</p>
+      <form id="topic-check-form" hidden autocomplete="off">
+        <div class="topic-progress" aria-live="polite"><span id="topic-step-label">문항 1 / 5</span><progress id="topic-progress" value="1" max="5" aria-label="체크 진행률"></progress></div>
+        {% assign options = "없었어요|가끔 있었어요|자주 있었어요|잘 모르겠어요" | split: "|" %}
+        {% for question in topic.qs %}
+        <fieldset class="topic-step" data-question="{{ question | escape }}">
+          <legend>{{ question | escape }}</legend>
+          <div class="topic-options">
+            {% for option in options %}
+            <label><input type="radio" name="q{{ forloop.parentloop.index }}" value="{{ option | escape }}" required><span>{{ option | escape }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        {% endfor %}
+        <fieldset class="topic-step" data-question="불편함이 느껴진 기간">
+          <legend>이런 불편을 처음 느낀 것은 언제쯤인가요?</legend>
+          <div class="topic-options">
+            {% assign durations = "최근 며칠|몇 주 전부터|몇 달 이상|해당 없음 또는 잘 모르겠어요" | split: "|" %}
+            {% for option in durations %}<label><input type="radio" name="q5" value="{{ option | escape }}" required><span>{{ option | escape }}</span></label>{% endfor %}
+          </div>
+        </fieldset>
+        <div class="topic-controls"><button type="button" id="topic-back" class="button secondary" hidden>이전</button><button type="submit" id="topic-next" class="button">다음 →</button></div>
+      </form>
+      <section id="topic-result" hidden tabindex="-1" aria-labelledby="topic-result-title">
+        <h2 id="topic-result-title">내가 기록한 {{ topic.title | escape }}</h2>
+        <p>선택하신 내용을 한곳에 정리했습니다. 필요하면 내원할 때 의료진에게 알려주세요.</p>
+        <dl id="topic-summary" class="topic-summary"></dl>
+        <p class="topic-result-note">이 결과는 응답 요약일 뿐이며, 특정 질환을 확인하거나 정상·비정상으로 판단하지 않습니다. 증상으로 불편하다면 의료진의 진료를 통해 현재 상태를 확인하세요.</p>
+        <div class="check-result-actions">
+          <a class="button" href="{{ site.data.clinic.phone_uri }}">전화로 진료 문의하기</a>
+          <a class="button secondary" href="{{ '/clinic/' | append: topic.clinic | append: '/' | relative_url }}">관련 진료 안내 →</a>
+          <a class="button secondary" href="{{ site.data.clinic.naver_map | escape }}">네이버 플레이스</a>
+          <button class="button secondary" type="button" id="topic-reset">다시 체크하기</button>
+        </div>
+      </section>
+    </div>
+    <p class="topic-source">증상 항목 참고: <a href="{{ topic.source | escape }}">{{ topic.sourceName | escape }}</a>. 질문은 약손한의원 사이트용으로 별도 작성했으며, 인용 기관의 공식 검사 문항이 아닙니다.</p>
+    <nav class="topic-more" aria-label="다른 증상별 체크"><h2>다른 증상도 정리해 보세요</h2><div class="home-quick-topics home-check-topics">
+      {% for item in site.data.symptom_guides %}
+      {% unless item.key == page.topic %}
+      <a class="check-tile tone-{{ item.color | escape }}" href="{{ '/symptom-check/' | append: item.key | append: '/' | relative_url }}"><strong>{{ item.short | escape }}</strong><span aria-hidden="true">→</span></a>
+      {% endunless %}
+      {% endfor %}
+      <a class="check-tile tone-sand" href="{{ '/symptom-check/' | relative_url }}"><strong>공통 3문항</strong><span aria-hidden="true">→</span></a>
+    </div></nav>
+  </div>
+</section>
+<script src="{{ '/assets/js/topic-check-v1.js' | relative_url }}" defer></script>

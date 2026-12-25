@@ -369,3 +369,54 @@
   .check-options{grid-template-columns:1fr}
   .check-result{padding:18px}.check-result-actions{grid-template-columns:1fr}
 }
+
+/* Six distinct symptom check entry points */
+.home-check-heading{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#284e3b;font-size:14px}
+.home-check-heading span{font-size:12px;color:#52675a}
+.home-quick-topics.home-check-topics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:7px}
+.home-check-topics .check-tile{min-height:56px;gap:5px;padding:9px 11px;border-radius:11px;font-size:15px}
+.check-tile strong,.check-tile small{display:block;line-height:1.3}
+.check-tile small{font-size:11px;margin-top:3px;font-weight:600}
+.home-check-topics .tone-mint{background:#dceee4;color:#22533b;border-color:#bfd9c9}
+.home-check-topics .tone-amber{background:#f6e7c9;color:#65420e;border-color:#e8d09f}
+.home-check-topics .tone-rose{background:#f5e3ea;color:#783849;border-color:#e5c3cf}
+.home-check-topics .tone-blue{background:#e3eaf8;color:#314d79;border-color:#c8d6ed}
+.home-check-topics .tone-teal{background:#d9eeeb;color:#1c5b56;border-color:#b8dbd6}
+.home-check-topics .tone-sand{background:#eee5d9;color:#624725;border-color:#dcd0be}
+.topic-check-hero{padding:35px 0 28px}
+.topic-breadcrumb{font-size:13px!important;margin:0 0 14px;color:#52675a}
+.topic-breadcrumb a{text-decoration:underline}
+.topic-check-section{padding:30px 0 65px}
+.topic-check-wrap{max-width:760px}
+.topic-check-panel{padding:25px;background:#fff;border:1px solid #d5e4da;border-radius:22px;box-shadow:0 8px 28px rgba(28,51,43,.06)}
+.topic-progress{display:flex;align-items:center;gap:14px;margin:18px 0 25px;font-size:14px;font-weight:750;color:#245742}
+.topic-progress progress{flex:1;min-width:0;height:11px;accent-color:#26704c}
+.topic-step{border:0;padding:0;margin:0;min-width:0}
+.topic-step legend{font-size:clamp(19px,3vw,25px);font-weight:800;color:#234735;line-height:1.45;margin-bottom:15px;padding:0}
+.topic-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.topic-options label{display:flex;align-items:center;gap:11px;min-height:50px;padding:12px;border:1px solid #c9dace;border-radius:12px;background:#f7faf7;cursor:pointer;font-size:15px;line-height:1.4}
+.topic-options input{margin:0;flex:none;width:18px;height:18px;accent-color:#256443}
+.topic-options label:has(input:checked){border-color:#2e6b46;background:#deefe3;font-weight:800}
+.topic-controls{display:flex;gap:10px;margin-top:23px}
+.topic-controls button{cursor:pointer;border-radius:12px;min-height:48px}
+#topic-next{border:0;flex:1}
+.topic-check-panel :focus-visible{outline:3px solid #986023;outline-offset:3px}
+#topic-result h2{font-size:23px;line-height:1.4;margin:0}
+.topic-summary{padding:0;margin:18px 0}
+.topic-summary dt{font-size:14px;color:#3d584a;padding-top:13px}
+.topic-summary dd{font-size:16px;font-weight:800;margin:2px 0 0;padding-bottom:13px;border-bottom:1px solid #e0e8e1}
+.topic-result-note{padding:12px;background:#f4f6f2;color:#4a5f50;font-size:14px;border-radius:10px}
+.topic-source{font-size:13px;color:#52675a;line-height:1.6;margin:20px 0}
+.topic-source a{color:#245742;text-decoration:underline}
+.topic-more{margin-top:25px}
+.topic-more h2{font-size:20px}
+@media(max-width:620px){
+  .home-check-heading{margin-top:12px;font-size:13px}
+  .home-check-heading span{font-size:11px}
+  .home-check-topics .check-tile{min-height:49px;font-size:13px;padding:8px 6px}
+  .check-tile small{font-size:10px}
+  .topic-check-hero{padding:25px 0 18px}
+  .topic-check-section{padding:18px 0 45px}
+  .topic-check-panel{padding:17px;border-radius:15px}
+  .topic-options{grid-template-columns:1fr}
+}
