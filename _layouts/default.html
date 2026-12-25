@@ -17,7 +17,9 @@
   {% include header.html %}
   <main id="main">{{ content }}</main>
   {% include footer.html %}
+  {% include analytics-preferences.html %}
   <script src="{{ '/assets/js/patient-tools.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/clinic-analytics.js' | relative_url }}" defer></script>
 
   <nav class="mobile-bottom-bar" aria-label="약손한의원 빠른 메뉴">
   <a class="bar-location" href="{{ '/location/' | relative_url }}">
