@@ -30,7 +30,7 @@ description: "수원 약손한의원에서 전하는 건강관리 이야기. 증
       </style>
       <div class="latest-clip-grid">
         {% for clip in site.data.naver_clips limit:3 %}
-        <figure class="health-video-player">
+        <figure class="health-video-player" id="clip-{{ clip.id | escape }}">
           <div class="health-video-frame">
             <iframe width="393" height="699" title="{{ clip.title | escape }} — 네이버 클립" src="https://clip-viewer.naver.com/oembed/?seedMediaId={{ clip.id | escape }}&amp;mediaType=SHORT_FORM&amp;serviceType=CLIP" loading="lazy" allow="autoplay; clipboard-write; web-share; fullscreen" allowfullscreen></iframe>
           </div>

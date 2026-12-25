@@ -41,7 +41,7 @@ image: /assets/img/og-yakson.png
     <div class="home-hero-copy">
       <span class="eyebrow">수원 팔달구 우만동 · 2017년 개원</span>
       <h1 id="home-title">몸의 불편함,<br><em>맥과 생활을 함께 살핍니다.</em></h1>
-      <p class="lead">목·어깨·허리 통증, 소화불편, 수면·스트레스까지. 환자분의 이야기를 듣고 맥진과 문진을 함께 살펴 진료 방향을 안내합니다.</p>
+      <p class="lead">목·어깨·허리 통증, 소화불편, 수면·스트레스까지. 환자분의 이야기를 듣고 맥진과 문진을 통해 진료 방향을 안내합니다.</p>
       <div class="hero-actions home-actions">
         <a class="button home-call" href="{{ site.data.clinic.phone_uri }}">전화로 진료 문의 <span aria-hidden="true">↗</span></a>
         <a class="button home-treatment" href="{{ '/treatment/' | relative_url }}">전체 진료 안내 <span aria-hidden="true">→</span></a>
@@ -74,16 +74,63 @@ image: /assets/img/og-yakson.png
 </div>
 
 
+<section class="home-check-promo" aria-labelledby="home-check-title">
+  <div class="container home-check-inner">
+    <div><span class="home-check-kicker">내원 전 3문항</span><h2 id="home-check-title">어떤 증상으로 진료받을지 고민되시나요?</h2><p>간단한 질문으로 불편한 증상을 정리하고 관련 진료 안내를 확인하세요.</p></div>
+    <a class="button home-check-button" href="{{ '/symptom-check/' | relative_url }}">내 증상 정리하기 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="section clinic-guide" id="symptom-finder" aria-labelledby="clinic-guide-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">CLINIC</span>
+        <h2 id="clinic-guide-title">내 증상에 맞는 진료 찾기</h2>
+      </div>
+      <p>불편한 증상이나 관심 있는 진료 분야를 선택하세요.</p>
+    </div>
+
+    <div class="symptom-search" hidden data-symptom-search>
+      <label for="symptom-query">증상으로 진료 분야 찾기</label>
+      <div class="symptom-search-row"><input id="symptom-query" type="search" placeholder="예: 허리, 소화, 비염" autocomplete="off"><button type="button" id="symptom-clear">초기화</button></div>
+      <p class="symptom-search-status" id="symptom-status" aria-live="polite">전체 12개 진료 분야</p>
+    </div>
+    <div class="cards clinic-cards symptom-cards" id="symptom-cards">
+      <a class="card symptom-card" href="{{ '/clinic/pain/' | relative_url }}" data-keywords="허리 어깨 목 무릎 관절 발바닥 통증"><h3>통증 클리닉</h3><p>목·어깨·허리·무릎 등 일상에서 반복되는 근골격계 통증과 불편을 상담합니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/traffic-accident/' | relative_url }}" data-keywords="교통사고 사고 후 통증"><h3>교통사고 클리닉</h3><p>사고 이후 나타나는 목·허리 통증, 뻐근함과 여러 불편을 살펴봅니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/women/' | relative_url }}" data-keywords="생리통 갱년기 월경 여성"><h3>여성 클리닉</h3><p>생리 주기와 컨디션 변화, 갱년기 등 여성 건강과 관련된 불편을 상담합니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/postpartum/' | relative_url }}" data-keywords="산후 출산 몸조리"><h3>산후 클리닉</h3><p>출산 후 회복 과정에서 나타나는 피로감과 컨디션 변화를 함께 살펴봅니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/digestive/' | relative_url }}" data-keywords="소화불량 속쓰림 더부룩 배 복통 배변"><h3>소화기 클리닉</h3><p>더부룩함, 명치 답답함, 복부 불편 등 반복되는 소화기 증상을 살펴봅니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/rhinitis-respiratory/' | relative_url }}" data-keywords="비염 코막힘 콧물 잔기침 감기 후비루"><h3>비염·호흡기 클리닉</h3><p>만성기침, 감기 후 잔기침, 후비루·비염처럼 오래 반복되는 호흡기 불편을 살펴봅니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/children/' | relative_url }}" data-keywords="성장 키 소아 어린이 사춘기"><h3>소아·성장 클리닉</h3><p>급성장기를 앞둔 초등 고학년, 운동하는 아이의 성장·체력과 여자아이의 빠른 사춘기 변화를 함께 살펴봅니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/tonic/' | relative_url }}" data-keywords="보약 피로 체력 손발 시림 열감"><h3>보약·체력회복 클리닉</h3><p>쉽게 지치는 피로감과 회복 저하, 손발이나 신체 일부의 시림·열감 등을 생활상태와 함께 살펴봅니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/sleep-stress/' | relative_url }}" data-keywords="자율신경 불면 수면 두근거림 스트레스 긴장"><h3>수면·스트레스 관리 클리닉</h3><p>불면, 두근거림, 가슴 답답함, 긴장과 스트레스로 반복되는 불편을 수면과 생활상태와 함께 살펴봅니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/gongjindan-gyeongokgo/' | relative_url }}" data-keywords="공진단 경옥고 체력 보약"><h3>공진단·경옥고 클리닉</h3><p>과로와 체력 소모가 큰 시기, 회복이 더딘 피로와 중요한 일정 전 컨디션 관리 등을 복용 목적과 건강상태에 맞춰 상담합니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+      <a class="card symptom-card" href="{{ '/clinic/diet/' | relative_url }}" data-keywords="체중 식사 다이어트"><h3>다이어트 클리닉</h3><p>체중 변화와 식사·야식, 수면·스트레스, 소화와 활동량을 함께 살펴 개인별 체중관리 방향을 상담합니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+
+<a class="card symptom-card" href="{{ '/clinic/skin/' | relative_url }}" data-keywords="가려움 두드러기 피부 여드름 건조"><h3>피부 클리닉</h3><p>두드러기,가려움, 여드름, 반복되는 피부 트러블, 건조함과 피부 컨디션 변화를 생활습관과 수면,소화,스트레스 상태와 함께 살펴봅니다.</p><span class="card-link">자세히 보기 <span aria-hidden="true">→</span></span></a>
+      
+    </div>
+    <p id="symptom-empty" hidden>일치하는 진료 분야가 없습니다. 다른 증상 이름을 입력하거나 <a href="{{ site.data.clinic.phone_uri }}">전화로 문의해 주세요.</a></p>
+  </div>
+</section>
+
 <section class="section patient-start" aria-labelledby="patient-start-title">
   <div class="container">
     <div class="section-head">
-      <div><span class="eyebrow">YOUR FIRST STEP</span><h2 id="patient-start-title">불편한 증상부터 편하게 살펴보세요.</h2></div>
-      <p>원인이 궁금하거나 어떤 진료가 필요한지 망설여진다면, 해당 증상 안내와 첫 방문 과정을 먼저 확인해 보세요.</p>
-    </div>
-    <div class="patient-topic-links">
-      <a href="{{ '/clinic/pain/' | relative_url }}"><strong>목·어깨·허리 통증</strong><span>움직일 때 아프거나 자주 뻐근할 때 →</span></a>
-      <a href="{{ '/clinic/digestive/' | relative_url }}"><strong>소화·속 불편</strong><span>식후 더부룩함이나 명치 답답함이 반복될 때 →</span></a>
-      <a href="{{ '/clinic/sleep-stress/' | relative_url }}"><strong>수면·스트레스</strong><span>잠들기 어렵거나 긴장이 오래 이어질 때 →</span></a>
+      <div><span class="eyebrow">YOUR FIRST STEP</span><h2 id="patient-start-title">처음 방문하셔도 편안하게.</h2></div>
+      <p>초진부터 진료 후 관리까지, 방문 과정을 미리 확인해 보세요.</p>
     </div>
     <div class="patient-steps">
       <div><span>01 · 방문 전</span><h3>전화 문의·내원</h3><p>진료시간을 확인하고 현재 불편한 증상을 알려주세요. 검사자료나 복용약 목록이 있다면 준비해 주세요.</p></div>
@@ -91,105 +138,6 @@ image: /assets/img/og-yakson.png
       <div><span>03 · 진료 후</span><h3>관리 방법 안내</h3><p>상태에 따라 생활관리와 추후 확인이 필요한 사항을 안내합니다. 치료 여부와 방법은 진찰 후 결정됩니다.</p></div>
     </div>
     <p class="patient-start-actions"><a class="button" href="{{ site.data.clinic.phone_uri }}">전화로 방문 전 문의하기</a> <a class="button secondary" href="{{ '/faq/' | relative_url }}">자주 묻는 질문 보기</a></p>
-  </div>
-</section>
-
-<section class="section clinic-guide">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">CLINIC</span>
-        <h2>약손한의원<br>주요 진료분야</h2>
-      </div>
-      <p>현재의 증상과 생활 상태를 함께 살펴보고, 필요한 한의학적 진료 방향을 안내합니다.</p>
-    </div>
-
-    <div class="cards clinic-cards">
-      <article class="card">
-        <span class="num">01</span>
-        <h3>통증 클리닉</h3>
-        <p>목·어깨·허리·무릎 등 일상에서 반복되는 근골격계 통증과 불편을 상담합니다.</p>
-        <a class="card-link" href="{{ '/clinic/pain/' | relative_url }}">자세히 보기 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">02</span>
-        <h3>교통사고 클리닉</h3>
-        <p>사고 이후 나타나는 목·허리 통증, 뻐근함과 여러 불편을 살펴봅니다.</p>
-        <a class="card-link" href="{{ '/clinic/traffic-accident/' | relative_url }}">자세히 보기 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">03</span>
-        <h3>여성 클리닉</h3>
-        <p>생리 주기와 컨디션 변화, 갱년기 등 여성 건강과 관련된 불편을 상담합니다.</p>
-        <a class="card-link" href="{{ '/clinic/women/' | relative_url }}">자세히 보기 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">04</span>
-        <h3>산후 클리닉</h3>
-        <p>출산 후 회복 과정에서 나타나는 피로감과 컨디션 변화를 함께 살펴봅니다.</p>
-       <a class="card-link" href="{{ '/clinic/postpartum/' | relative_url }}">자세히 보기 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">05</span>
-        <h3>소화기 클리닉</h3>
-        <p>더부룩함, 명치 답답함, 복부 불편 등 반복되는 소화기 증상을 살펴봅니다.</p>
-       <a class="card-link" href="{{ '/clinic/digestive/' | relative_url }}">자세히 보기 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">06</span>
-        <h3>비염·호흡기 클리닉</h3>
-        <p>만성기침, 감기 후 잔기침, 후비루·비염처럼 오래 반복되는 호흡기 불편을 살펴봅니다.</p>
-        <a class="card-link" href="{{ '/clinic/rhinitis-respiratory/' | relative_url }}">자세히 보기 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">07</span>
-         <h3>소아·성장 클리닉</h3>
-  <p>급성장기를 앞둔 초등 고학년, 운동하는 아이의 성장·체력과 여자아이의 빠른 사춘기 변화를 함께 살펴봅니다.</p>
-  <a class="card-link" href="{{ '/clinic/children/' | relative_url }}">자세히 보기 →</a>
-      </article>
-
-      <article class="card">
-  <span class="num">08</span>
-  <h3>보약·체력회복 클리닉</h3>
-  <p>쉽게 지치는 피로감과 회복 저하, 손발이나 신체 일부의 시림·열감 등을 생활상태와 함께 살펴봅니다.</p>
-  <a class="card-link" href="{{ '/clinic/tonic/' | relative_url }}">자세히 보기 →</a>
-</article>
-
-      <article class="card">
-  <span class="num">09</span>
-  <h3>수면·스트레스 관리 클리닉</h3>
-  <p>불면, 두근거림, 가슴 답답함, 긴장과 스트레스로 반복되는 불편을 수면과 생활상태와 함께 살펴봅니다.</p>
-  <a class="card-link" href="{{ '/clinic/sleep-stress/' | relative_url }}">자세히 보기 →</a>
-</article>
-
-      <article class="card">
-  <span class="num">10</span>
-  <h3>공진단·경옥고 클리닉</h3>
-  <p>과로와 체력 소모가 큰 시기, 회복이 더딘 피로와 중요한 일정 전 컨디션 관리 등을 복용 목적과 건강상태에 맞춰 상담합니다.</p>
-  <a class="card-link" href="{{ '/clinic/gongjindan-gyeongokgo/' | relative_url }}">자세히 보기 →</a>
-</article>
-
-      <article class="card">
-  <span class="num">11</span>
-  <h3>다이어트 클리닉</h3>
-  <p>체중 변화와 식사·야식, 수면·스트레스, 소화와 활동량을 함께 살펴 개인별 체중관리 방향을 상담합니다.</p>
-  <a class="card-link" href="{{ '/clinic/diet/' | relative_url }}">자세히 보기 →</a>
-</article>
-
-<article class="card">
-  <span class="num">12</span>
-  <h3>피부 클리닉</h3>
-  <p>두드러기,가려움, 여드름, 반복되는 피부 트러블, 건조함과 피부 컨디션 변화를 생활습관과 수면,소화,스트레스 상태와 함께 살펴봅니다.</p>
-  <a class="card-link" href="{{ '/clinic/skin/' | relative_url }}">자세히 보기 →</a>
-</article>
-      
-    </div>
   </div>
 </section>
 
@@ -322,6 +270,21 @@ image: /assets/img/og-yakson.png
       {% endfor %}
     </div>
     <p><a class="button secondary" href="https://blog.naver.com/yakson17">네이버 블로그 전체 글 보기 →</a></p>
+  </div>
+</section>
+
+<section class="section home-clips" aria-labelledby="home-clips-title">
+  <div class="container">
+    <div class="section-head"><div><h2 id="home-clips-title">한의사가 알려주는 건강관리</h2><p>최신 네이버 클립을 홈페이지에서 확인하세요.</p></div><a class="button secondary" href="{{ '/health-videos/' | relative_url }}">건강영상 전체 보기 →</a></div>
+    <div class="home-clip-grid">
+      {% for clip in site.data.naver_clips limit:3 %}
+      <a class="home-clip-card" href="{{ '/health-videos/' | relative_url }}#clip-{{ clip.id | escape }}">
+        <span class="home-clip-play" aria-hidden="true">▶</span>
+        <span><strong>{{ clip.title | escape }}</strong><time datetime="{{ clip.date | escape }}">{{ clip.date | date: '%Y.%m.%d' }}</time></span>
+        <span class="home-clip-arrow" aria-hidden="true">→</span>
+      </a>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
