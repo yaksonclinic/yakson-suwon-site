@@ -37,7 +37,7 @@ jobs:
             try {
               for (const width of [360, 390, 768, 1280, 1440]) {
                 const page = await browser.newPage({viewport:{width,height:900}});
-                for (const route of ['', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/', 'health-videos/', 'symptom-check/', 'symptom-check/autonomic/', 'symptom-check/digestion/', 'symptom-check/menopause/', 'symptom-check/sleep/', 'symptom-check/rhinitis/', 'symptom-check/pain/', 'symptom-check/fatigue/']) {
+                for (const route of ['', 'clinic-facts/', 'editorial-policy/', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/', 'health-videos/', 'symptom-check/', 'symptom-check/autonomic/', 'symptom-check/digestion/', 'symptom-check/menopause/', 'symptom-check/sleep/', 'symptom-check/rhinitis/', 'symptom-check/pain/', 'symptom-check/fatigue/']) {
                   const url = 'http://localhost:8765/yakson-suwon-site/' + route;
                   const response = await page.goto(url);
                   if (!response.ok()) throw Error(url + ': ' + response.status());
@@ -76,6 +76,14 @@ jobs:
                     }
                   }
                   if (await page.locator('#site-nav a[href$="/first-visit/"]').count() !== 0) throw Error('Redundant first visit tab still present');
+                  if (route === 'clinic-facts/') {
+                    if (await page.locator('main a[href$="/editorial-policy/"]').count() !== 1) throw Error('Missing editorial policy link');
+                    const llms = await page.request.get('http://localhost:8765/yakson-suwon-site/llms.txt');
+                    if (!llms.ok()) throw Error('llms.txt is inaccessible');
+                    const canonicalPolicy = 'https://yaksonclinic.github.io/yakson-suwon-site/editorial-policy/';
+                    if (!(await llms.text()).includes(canonicalPolicy)) throw Error('Missing editorial policy in llms.txt');
+                    if (!(await page.request.get('http://localhost:8765/yakson-suwon-site/editorial-policy/')).ok()) throw Error('Editorial policy destination broken');
+                  }
                   if (route === 'symptom-check/') {
                     await page.locator('input[name="topic"][value="digestive"]').check();
                     await page.locator('input[name="duration"]').first().check();
