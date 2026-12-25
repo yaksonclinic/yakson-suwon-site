@@ -1,0 +1,106 @@
+name: Refresh official Naver blog
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: naver-blog-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 _scripts/test_naver_blog.py
+      - run: python3 _scripts/refresh_naver_blog.py --probe
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 _scripts/refresh_naver_blog.py
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Check RSS parser
+        run: python3 _scripts/test_naver_blog.py
+      - run: bundle exec jekyll build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check rendered pages and mobile layout
+        run: |
+          mkdir -p /tmp/site-check/yakson-suwon-site
+          cp -a _site/. /tmp/site-check/yakson-suwon-site/
+          python3 -m http.server 8765 --directory /tmp/site-check >/tmp/site-server.log 2>&1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              for (const width of [360, 390, 768, 1280, 1440]) {
+                const page = await browser.newPage({viewport:{width,height:900}});
+                for (const route of ['', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/']) {
+                  const url = 'http://localhost:8765/yakson-suwon-site/' + route;
+                  const response = await page.goto(url);
+                  if (!response.ok()) throw Error(url + ': ' + response.status());
+                  if (await page.locator('main h1').count() !== 1) throw Error(url + ': missing or duplicate h1');
+                  if (route === '') {
+                    const entries = page.locator('#naver-blog .post-card');
+                    if (await entries.count() !== 6) throw Error('Expected six RSS cards');
+                    for (const href of await entries.evaluateAll(a => a.map(x => x.href))) {
+                      if (!/^https:\/\/blog\.naver\.com\/yakson17\/\d+$/.test(href)) throw Error('Unexpected blog link');
+                    }
+                    for (const name of ['pulse-location.jpg','pulse-pattern.jpg']) {
+                      const img = page.locator('img[src$="' + name + '"]');
+                      if (await img.count() !== 1) throw Error('Missing pulse image ' + name);
+                      if (!(await page.request.get(await img.evaluate(x => x.src))).ok()) throw Error('Broken pulse image ' + name);
+                    }
+                  }
+                  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2);
+                  if (overflow) throw Error(url + ': horizontal overflow at ' + width);
+                  const links = await page.locator('main a[href], header a[href]').evaluateAll(a => a.map(x => x.href));
+                  for (const link of new Set(links)) {
+                    if (!link.startsWith('http://localhost:8765/')) continue;
+                    const target = new URL(link);
+                    target.hash = '';
+                    const res = await page.request.get(target.href);
+                    if (!res.ok()) throw Error(url + ': broken link ' + link);
+                  }
+                }
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e => { console.error(e); process.exit(1); });
+          JS
+      - name: Publish verified data only if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if git diff --quiet -- _data/naver_blog.json; then
+            echo "No change in blog titles."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- _data/naver_blog.json
+          git commit -m "Refresh verified Naver blog links"
+          git push origin HEAD:main
+          # Token-authenticated pushes do not trigger branch-based Pages builds.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

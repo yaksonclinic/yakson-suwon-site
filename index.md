@@ -297,6 +297,26 @@ image: /assets/img/og-yakson.png
   </div>
 </section>
 
+<section class="section" id="naver-blog" aria-labelledby="naver-blog-title">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">NAVER BLOG</span><h2 id="naver-blog-title">약손한의원 네이버 블로그 최신 글</h2></div>
+      <p>공식 네이버 블로그에 올라온 건강정보를 제목별로 찾아보세요. 원문은 네이버에서 읽을 수 있습니다.</p>
+    </div>
+    <div class="post-grid">
+      {% for entry in site.data.naver_blog limit:6 %}
+      <a class="post-card" href="{{ entry.url | escape }}">
+        <span class="tag">네이버 블로그</span>
+        <h3>{{ entry.title | escape }}</h3>
+        <time datetime="{{ entry.date | escape }}">{{ entry.date | date: '%Y.%m.%d' }}</time>
+        <p>원문 읽기 →</p>
+      </a>
+      {% endfor %}
+    </div>
+    <p><a class="button secondary" href="https://blog.naver.com/yakson17">네이버 블로그 전체 글 보기 →</a></p>
+  </div>
+</section>
+
 <section class="section soft">
   <div class="container">
     <div class="section-head">
