@@ -56,7 +56,7 @@ jobs:
                   }
                   if (await page.locator('#site-nav a[href$="/first-visit/"]').count() !== 0) throw Error('Redundant first visit tab still present');
                   if (route === 'health-videos/') {
-                    if (await page.locator('main iframe[src^="https://clip-viewer.naver.com/oembed/"]').count() !== 1) throw Error('Missing Naver Clip player');
+                    if (await page.locator('main iframe[src^="https://clip-viewer.naver.com/oembed/"]').count() !== 3) throw Error('Missing Naver Clip player');
                     if (await page.locator('main a[href="https://clip.naver.com/@yakson17"]').count() < 1) throw Error('Missing official Naver Clip channel');
                   }
                   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2);

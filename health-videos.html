@@ -15,24 +15,34 @@ description: "수원 약손한의원에서 전하는 건강관리 이야기. 증
 <section class="section video-library" aria-label="건강관리 영상 목록">
   <div class="container">
     {% assign health_videos = site.health_videos | sort: 'date' | reverse %}
-    {% assign featured_video = health_videos.first %}
-    {% if featured_video and featured_video.video_embed_url %}
-    <section aria-labelledby="featured-clip-title" style="margin-bottom:36px">
+    <section aria-labelledby="latest-clips-title" style="margin-bottom:36px">
       <div class="section-head">
-        <div><span class="eyebrow">NAVER CLIP</span><h2 id="featured-clip-title">네이버 클립 바로 보기</h2></div>
-        <p>약손한의원의 공식 네이버 클립에 등록된 건강관리 영상입니다.</p>
+        <div><span class="eyebrow">NAVER CLIP</span><h2 id="latest-clips-title">최신 네이버 클립 3편</h2></div>
+        <p>약손한의원 공식 클립에서 제공하는 짧은 영상을 홈페이지에서 바로 보실 수 있습니다.</p>
       </div>
-      <figure class="health-video-player">
-        <div class="health-video-frame">
-          <iframe width="393" height="699" title="{{ featured_video.title | escape }} — 네이버 클립" src="{{ featured_video.video_embed_url | escape }}" loading="lazy" allow="autoplay; clipboard-write; web-share; fullscreen" allowfullscreen></iframe>
-        </div>
-        <figcaption>
-          <strong>{{ featured_video.title | escape }}</strong>
-          <p><a class="button secondary" href="{{ featured_video.url | relative_url }}">영상 설명과 관련 건강칼럼 보기</a> <a class="button secondary" href="{{ site.data.clinic.naver_clip | escape }}" target="_blank" rel="noopener noreferrer">네이버 클립에서 더 보기 ↗</a></p>
-        </figcaption>
-      </figure>
+      <style>
+        .latest-clip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+        .latest-clip-grid .health-video-player{width:100%;min-width:0;margin-bottom:20px}
+        .latest-clip-grid figcaption{overflow-wrap:anywhere}
+        .latest-clip-grid figcaption h3{font-size:1rem;margin:.65rem 0 .35rem;line-height:1.5}
+        @media(max-width:900px){.latest-clip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:600px){.latest-clip-grid{grid-template-columns:minmax(0,1fr)}}
+      </style>
+      <div class="latest-clip-grid">
+        {% for clip in site.data.naver_clips limit:3 %}
+        <figure class="health-video-player">
+          <div class="health-video-frame">
+            <iframe width="393" height="699" title="{{ clip.title | escape }} — 네이버 클립" src="https://clip-viewer.naver.com/oembed/?seedMediaId={{ clip.id | escape }}&amp;mediaType=SHORT_FORM&amp;serviceType=CLIP" loading="lazy" allow="autoplay; clipboard-write; web-share; fullscreen" allowfullscreen></iframe>
+          </div>
+          <figcaption>
+            <h3>{{ clip.title | escape }}</h3>
+            <time datetime="{{ clip.date | escape }}">{{ clip.date | date: '%Y.%m.%d' }}</time>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      <p><a class="button secondary" href="{{ site.data.clinic.naver_clip | escape }}" target="_blank" rel="noopener noreferrer">네이버 클립 전체 영상 보기 ↗</a></p>
     </section>
-    {% endif %}
     <h2>영상과 함께 읽는 건강정보</h2>
     <div class="health-video-grid">
       {% for video in health_videos %}
