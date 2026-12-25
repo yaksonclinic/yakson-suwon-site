@@ -49,7 +49,7 @@ image: /assets/img/og-yakson.png
       <div class="home-check-heading"><strong>증상별 5문항 체크</strong><span>나의 불편 정리하기</span></div>
       <div class="home-quick-topics home-check-topics" aria-label="증상별 체크 바로가기">
         {% for topic in site.data.symptom_guides %}
-        <a class="check-tile tone-{{ topic.color | escape }}" href="{{ '/symptom-check/' | append: topic.key | append: '/' | relative_url }}"><span><strong>{{ topic.short | escape }}</strong><small>증상 체크</small></span><span aria-hidden="true">→</span></a>
+        <a class="check-tile tone-{{ topic.color | escape }}" href="{{ '/symptom-check/' | append: topic.key | append: '/' | relative_url }}"><span><strong>{{ topic.short | escape }}</strong><small>{% if topic.key == 'fatigue' %}내 피로도 점수 확인 · 5문항{% else %}증상 체크{% endif %}</small></span><span aria-hidden="true">→</span></a>
         {% endfor %}
       </div>
     </div>

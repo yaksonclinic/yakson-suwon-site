@@ -1,5 +1,15 @@
 [
   {
+    "key": "fatigue",
+    "title": "만성피로·체력회복",
+    "short": "만성피로·체력회복",
+    "color": "fatigue",
+    "desc": "피로 정도와 일상 불편을 스스로 정리할 때",
+    "clinic": "tonic",
+    "source": "https://www.nhs.uk/symptoms/tiredness-and-fatigue/",
+    "sourceName": "영국 NHS · 피로감"
+  },
+  {
     "key": "autonomic",
     "title": "자율신경 관련 증상",
     "short": "자율신경",

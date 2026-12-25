@@ -420,3 +420,33 @@
   .topic-check-panel{padding:17px;border-radius:15px}
   .topic-options{grid-template-columns:1fr}
 }
+
+/* Fatigue self-rating: a clearly separate, non-diagnostic result */
+.home-check-topics .tone-fatigue{background:#f8e6b9;color:#563d12;border-color:#dfc78b}
+.home-hero .home-check-topics .tone-fatigue{grid-column:1/-1;min-height:58px;background:#e8d09a;border-color:#cfae69;font-size:16px;padding:10px 14px}
+.home-hero .tone-fatigue small{font-size:12px}
+.fatigue-anchors{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 10px;font-size:13px;color:#52675a}
+.fatigue-anchors span:last-child{text-align:right}
+.fatigue-number-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.fatigue-number-options label{min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;position:relative;border:1px solid #c9dace;background:#f7faf7;color:#244b39;border-radius:11px;cursor:pointer}
+.fatigue-number-options input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fatigue-number-options label:has(input:checked){background:#256443;color:#fff;border-color:#256443}
+.fatigue-number-options label:has(input:focus-visible){outline:3px solid #986023;outline-offset:2px}
+.fatigue-number-options span{font-size:19px;font-weight:800;pointer-events:none}
+.fatigue-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.fatigue-score-card{background:#e7f1e9;border:1px solid #c7ddcf;border-radius:14px;padding:16px;color:#214b35}
+.fatigue-score-card span{display:block;font-size:14px;font-weight:800}
+.fatigue-score-card strong{font-size:46px;line-height:1.35}
+.fatigue-score-card small{font-size:14px}
+.fatigue-score-card progress{width:100%;height:10px;accent-color:#256443}
+.fatigue-impact-card{background:#f8eacb;border-color:#ead2a0;color:#65420e}
+.fatigue-impact-card progress{accent-color:#92703a}
+.fatigue-next-title{font-size:19px;line-height:1.4;margin:25px 0 12px}
+.fatigue-consult-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fatigue-consult-card{display:flex;flex-direction:column;gap:9px;padding:17px;background:#e4efe7;color:#214b35;border:1px solid #c5dbca;border-radius:13px}
+.fatigue-consult-card strong{font-size:17px;line-height:1.4}
+.fatigue-consult-card span{font-size:13px;line-height:1.55}
+.fatigue-consult-card .fatigue-consult-link{font-weight:800;margin-top:auto}
+.fatigue-consult-warm{background:#f8eacb;border-color:#e9d09f;color:#65420e}
+.fatigue-consult-card:hover{filter:brightness(.97)}
+@media(max-width:620px){.home-hero .home-check-topics .tone-fatigue{font-size:15px;min-height:52px;padding:8px 11px}.home-hero .tone-fatigue small{font-size:11px}.fatigue-number-options{grid-template-columns:repeat(4,minmax(0,1fr))}.fatigue-score-card{padding:12px}.fatigue-score-card strong{font-size:38px}.fatigue-consult-grid{grid-template-columns:1fr}}

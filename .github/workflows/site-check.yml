@@ -37,14 +37,14 @@ jobs:
             try {
               for (const width of [360, 390, 768, 1280, 1440]) {
                 const page = await browser.newPage({viewport:{width,height:900}});
-                for (const route of ['', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/', 'health-videos/', 'symptom-check/', 'symptom-check/autonomic/', 'symptom-check/digestion/', 'symptom-check/menopause/', 'symptom-check/sleep/', 'symptom-check/rhinitis/', 'symptom-check/pain/']) {
+                for (const route of ['', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/', 'health-videos/', 'symptom-check/', 'symptom-check/autonomic/', 'symptom-check/digestion/', 'symptom-check/menopause/', 'symptom-check/sleep/', 'symptom-check/rhinitis/', 'symptom-check/pain/', 'symptom-check/fatigue/']) {
                   const url = 'http://localhost:8765/yakson-suwon-site/' + route;
                   const response = await page.goto(url);
                   if (!response.ok()) throw Error(url + ': ' + response.status());
                   if (await page.locator('main h1').count() !== 1) throw Error(url + ': missing or duplicate h1');
                   if (!(await page.locator('#site-nav').isVisible())) throw Error('Hidden primary navigation at ' + width);
                   if (route === '') {
-                    if (await page.locator('.home-hero .home-check-topics a').count() !== 6) throw Error('Missing six symptom check shortcuts');
+                    if (await page.locator('.home-hero .home-check-topics a').count() !== 7) throw Error('Missing seven symptom check shortcuts');
                     const firstTile = await page.locator('.home-hero .check-tile').first().boundingBox();
                     if (!firstTile || firstTile.y + firstTile.height > 640) throw Error('Check shortcuts not visible near first screen');
                     for (const action of await page.locator('.home-actions a').all()) {
@@ -82,7 +82,7 @@ jobs:
                     await page.locator('#check-reset').click();
                     if (!(await page.locator('#symptom-check-form').isVisible())) throw Error('Questionnaire reset failed');
                   }
-                  if (route.startsWith('symptom-check/') && route !== 'symptom-check/') {
+                  if (route.startsWith('symptom-check/') && route !== 'symptom-check/' && route !== 'symptom-check/fatigue/') {
                     for (let step = 0; step < 5; step++) {
                       if (await page.locator('.topic-step:visible').count() !== 1) throw Error('Incorrect step display');
                       await page.locator('.topic-step:visible input').first().check();
@@ -98,6 +98,26 @@ jobs:
                     if (await page.locator('#topic-result a[href^="tel:"]').count() !== 1) throw Error('Missing inquiry action');
                     await page.locator('#topic-reset').click();
                     if (!(await page.locator('#topic-check-form').isVisible()) || await page.locator('.topic-step:visible input:checked').count() !== 0) throw Error('Topic reset failed');
+                  }
+                  if (route === 'symptom-check/fatigue/') {
+                    await page.locator('input[name="fatigue-score"][value="7"]').check();
+                    await page.locator('#fatigue-next').click();
+                    await page.locator('.fatigue-step:visible input').first().check();
+                    await page.locator('#fatigue-next').click();
+                    await page.locator('.fatigue-step:visible input').first().check();
+                    await page.locator('#fatigue-next').click();
+                    await page.locator('input[name="impact-score"][value="0"]').check();
+                    await page.locator('#fatigue-next').click();
+                    await page.locator('#fatigue-back').click();
+                    if (!(await page.locator('input[name="impact-score"][value="0"]').isChecked())) throw Error('Fatigue previous score lost');
+                    await page.locator('#fatigue-next').click();
+                    await page.locator('.fatigue-step:visible input').first().check();
+                    await page.locator('#fatigue-next').click();
+                    if (!(await page.locator('#fatigue-result').isVisible())) throw Error('Missing fatigue result');
+                    if ((await page.locator('#fatigue-score-value').textContent()) !== '7' || (await page.locator('#fatigue-impact-value').textContent()) !== '0') throw Error('Wrong fatigue self rating');
+                    if (await page.locator('.fatigue-consult-card').count() !== 2) throw Error('Missing fatigue consultation links');
+                    await page.locator('#fatigue-reset').click();
+                    if (!(await page.locator('#fatigue-check-form').isVisible()) || await page.locator('.fatigue-step:visible input:checked').count() !== 0) throw Error('Fatigue reset failed');
                   }
                   if (route === 'health-videos/') {
                     if (await page.locator('main iframe[src^="https://clip-viewer.naver.com/oembed/"]').count() !== 3) throw Error('Missing Naver Clip player');
