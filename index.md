@@ -42,10 +42,6 @@ image: /assets/img/og-yakson.png
       <span class="eyebrow">수원 팔달구 우만동 · 2017년 개원</span>
       <h1 id="home-title">몸의 불편함,<br><em>맥과 생활을 함께 살핍니다.</em></h1>
       <p class="lead">목·어깨·허리 통증, 소화불편, 수면·스트레스까지. 환자분의 이야기를 듣고 맥진과 문진을 통해 진료 방향을 안내합니다.</p>
-      <div class="hero-actions home-actions">
-        <a class="button home-call" href="{{ site.data.clinic.phone_uri }}">전화로 진료 문의 <span aria-hidden="true">↗</span></a>
-        <a class="button home-treatment" href="{{ '/treatment/' | relative_url }}">전체 진료 안내 <span aria-hidden="true">→</span></a>
-      </div>
       <div class="home-check-heading"><strong>증상별 5문항 체크</strong><span>나의 불편 정리하기</span></div>
       <div class="home-quick-topics home-check-topics" aria-label="증상별 체크 바로가기">
         {% for topic in site.data.symptom_guides %}
