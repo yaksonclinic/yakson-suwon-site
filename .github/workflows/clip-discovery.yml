@@ -29,7 +29,7 @@ jobs:
                 try {
                   const u=new URL(res.url());
                   if (!u.hostname.endsWith('.naver.com') || !res.headers()['content-type']?.includes('json')) return;
-                  if (!/clip|profile|shortform/i.test(u.pathname)) return;
+                  // Inspect JSON returned by the publicly loaded profile UI only.
                   if (!res.ok()) { console.log('PUBLIC RESPONSE',res.status(),u.origin+u.pathname);return;}
                   const data=await res.json();
                   function visit(value,path,depth=0) {
@@ -51,10 +51,10 @@ jobs:
               const res=await page.goto('https://clip.naver.com/@yakson17',{waitUntil:'domcontentloaded',timeout:30000});
               console.log('NAV',res?.status(),page.url());
               await page.waitForTimeout(4000);
-              console.log('BODY', (await page.locator('body').innerText()).slice(0,5000));
+              console.log('PROFILE', (await page.locator('body').innerText()).slice(0,200));
               if(/captcha|access denied|자동화된 접근|접근이 제한/i.test(await page.locator('body').innerText()))throw Error('Public page access denied');
-              for(let i=0;i<6;i++){await page.mouse.wheel(0,1800);await page.waitForTimeout(700);}
-              console.log('DOM',JSON.stringify(await page.evaluate(()=>({links:[...document.querySelectorAll('a[href]')].map(a=>({url:a.href,text:a.innerText.trim().slice(0,140),label:a.getAttribute('aria-label')})).filter(a=>a.url.includes('naver.com')).slice(0,100),buttons:[...document.querySelectorAll('button')].map(a=>({label:a.getAttribute('aria-label'),text:a.innerText.trim().slice(0,100)})).filter(x=>x.label||x.text).slice(0,100),body:document.body.innerText.slice(0,6000)}))));
+              for(let i=0;i<10;i++){await page.mouse.wheel(0,1800);await page.waitForTimeout(700);}
+              console.log('CARD HTML',JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('button[aria-label]')].filter(b=>/^\d\d:\d\d/.test(b.innerText.trim())).slice(0,3).map(b=>b.outerHTML.slice(0,5000)))));
             }finally{await browser.close();}
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
