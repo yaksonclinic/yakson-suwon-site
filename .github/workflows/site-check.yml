@@ -37,7 +37,7 @@ jobs:
             try {
               for (const width of [360, 390, 768, 1280, 1440]) {
                 const page = await browser.newPage({viewport:{width,height:900}});
-                for (const route of ['', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/']) {
+                for (const route of ['', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/', 'health-videos/']) {
                   const url = 'http://localhost:8765/yakson-suwon-site/' + route;
                   const response = await page.goto(url);
                   if (!response.ok()) throw Error(url + ': ' + response.status());
@@ -53,6 +53,11 @@ jobs:
                       if (await img.count() !== 1) throw Error('Missing pulse image ' + name);
                       if (!(await page.request.get(await img.evaluate(x => x.src))).ok()) throw Error('Broken pulse image ' + name);
                     }
+                  }
+                  if (await page.locator('#site-nav a[href$="/first-visit/"]').count() !== 0) throw Error('Redundant first visit tab still present');
+                  if (route === 'health-videos/') {
+                    if (await page.locator('main iframe[src^="https://clip-viewer.naver.com/oembed/"]').count() !== 1) throw Error('Missing Naver Clip player');
+                    if (await page.locator('main a[href="https://clip.naver.com/@yakson17"]').count() < 1) throw Error('Missing official Naver Clip channel');
                   }
                   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2);
                   if (overflow) throw Error(url + ': horizontal overflow at ' + width);

@@ -9,11 +9,31 @@ description: "수원 약손한의원에서 전하는 건강관리 이야기. 증
     <span class="eyebrow">HEALTH VIDEOS</span>
     <h1>한의사가 알려주는 건강관리</h1>
     <p>궁금했던 건강 이야기를<br>짧은 영상과 글로 함께 살펴보세요.</p>
+    <p class="patient-start-actions"><a class="button" href="{{ site.data.clinic.naver_clip | escape }}" target="_blank" rel="noopener noreferrer">약손한의원 네이버 클립 전체 영상 보기 ↗</a></p>
   </div>
 </section>
 <section class="section video-library" aria-label="건강관리 영상 목록">
   <div class="container">
     {% assign health_videos = site.health_videos | sort: 'date' | reverse %}
+    {% assign featured_video = health_videos.first %}
+    {% if featured_video and featured_video.video_embed_url %}
+    <section aria-labelledby="featured-clip-title" style="margin-bottom:36px">
+      <div class="section-head">
+        <div><span class="eyebrow">NAVER CLIP</span><h2 id="featured-clip-title">네이버 클립 바로 보기</h2></div>
+        <p>약손한의원의 공식 네이버 클립에 등록된 건강관리 영상입니다.</p>
+      </div>
+      <figure class="health-video-player">
+        <div class="health-video-frame">
+          <iframe width="393" height="699" title="{{ featured_video.title | escape }} — 네이버 클립" src="{{ featured_video.video_embed_url | escape }}" loading="lazy" allow="autoplay; clipboard-write; web-share; fullscreen" allowfullscreen></iframe>
+        </div>
+        <figcaption>
+          <strong>{{ featured_video.title | escape }}</strong>
+          <p><a class="button secondary" href="{{ featured_video.url | relative_url }}">영상 설명과 관련 건강칼럼 보기</a> <a class="button secondary" href="{{ site.data.clinic.naver_clip | escape }}" target="_blank" rel="noopener noreferrer">네이버 클립에서 더 보기 ↗</a></p>
+        </figcaption>
+      </figure>
+    </section>
+    {% endif %}
+    <h2>영상과 함께 읽는 건강정보</h2>
     <div class="health-video-grid">
       {% for video in health_videos %}
       <a class="health-video-card" href="{{ video.url | relative_url }}">
