@@ -47,10 +47,8 @@ jobs:
                     if (await page.locator('.home-hero .home-check-topics a').count() !== 7) throw Error('Missing seven symptom check shortcuts');
                     const firstTile = await page.locator('.home-hero .check-tile').first().boundingBox();
                     if (!firstTile || firstTile.y + firstTile.height > 640) throw Error('Check shortcuts not visible near first screen');
-                    for (const action of await page.locator('.home-actions a').all()) {
-                      const rect = await action.boundingBox();
-                      if (!rect || rect.height < 44 || rect.y + rect.height > 640) throw Error('Primary action not in first view at ' + width);
-                    }
+                    if (await page.locator('.home-hero .home-actions').count() !== 0) throw Error('Redundant home actions still present');
+                    if (await page.locator('#site-nav .nav-call').count() !== 1) throw Error('Header contact removed');
                     if (width <= 768 && await page.locator('.mobile-bottom-bar a').count() !== 4) throw Error('Missing mobile action');
                     if (await page.locator('#symptom-cards .symptom-card').count() !== 12) throw Error('Missing clinic guides');
                     const query = page.locator('#symptom-query');
