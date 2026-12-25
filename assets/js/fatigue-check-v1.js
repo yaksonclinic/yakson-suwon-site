@@ -36,6 +36,7 @@
       summary.append(dt, dd);
     }
     form.hidden = true; result.hidden = false; result.focus();
+    document.dispatchEvent(new Event('clinic:check-completed'));
   });
   back.addEventListener('click', () => { if (current > 0) { current--; render(true); } });
   document.getElementById('fatigue-reset').addEventListener('click', () => {
