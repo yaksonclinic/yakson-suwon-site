@@ -47,10 +47,9 @@ jobs:
                     if (await page.locator('.home-hero .home-check-topics a').count() !== 7) throw Error('Missing seven symptom check shortcuts');
                     const firstTile = await page.locator('.home-hero .check-tile').first().boundingBox();
                     if (!firstTile || firstTile.y + firstTile.height > 640) throw Error('Check shortcuts not visible near first screen');
-                    for (const action of await page.locator('.home-actions a').all()) {
-                      const rect = await action.boundingBox();
-                      if (!rect || rect.height < 44 || rect.y + rect.height > 640) throw Error('Primary action not in first view at ' + width);
-                    }
+                    if (await page.locator('.home-hero .home-actions').count() !== 0) throw Error('Redundant home actions still present');
+                    if (await page.locator('#site-nav .nav-call').count() !== 1) throw Error('Header contact removed');
+                    if (await page.locator('#clinic-analytics').isVisible()) throw Error('Analytics must stay hidden until configured');
                     if (width <= 768 && await page.locator('.mobile-bottom-bar a').count() !== 4) throw Error('Missing mobile action');
                     if (await page.locator('#symptom-cards .symptom-card').count() !== 12) throw Error('Missing clinic guides');
                     const query = page.locator('#symptom-query');
@@ -136,6 +135,42 @@ jobs:
                 }
                 await page.close();
               }
+              // Local mock collector: no external requests and no patient data.
+              const metrics = await browser.newPage({viewport:{width:390,height:900}});
+              await metrics.addInitScript(() => Object.defineProperty(navigator, 'webdriver', {get: () => false}));
+              const events = [];
+              await metrics.route(/^https:\/\/test-account\.goatcounter\.com\/count\?/, async route => {
+                const url = new URL(route.request().url());
+                if ([...url.searchParams.keys()].some(k => !['p','e','rnd'].includes(k))) throw Error('Unexpected analytics field');
+                if (route.request().headers()['referer'] || route.request().headers()['cookie']) throw Error('Analytics leaked referrer or cookie');
+                events.push(url.searchParams.get('p'));
+                await route.fulfill({status:200,body:''});
+              });
+              await metrics.goto('http://localhost:8765/yakson-suwon-site/symptom-check/fatigue/');
+              if (await metrics.locator('#clinic-analytics').isVisible()) throw Error('Analytics active without account');
+              await metrics.evaluate(() => {
+                document.getElementById('clinic-analytics').dataset.account = 'test-account';
+                const script = document.createElement('script');
+                script.src = '/yakson-suwon-site/assets/js/clinic-analytics.js';
+                document.body.append(script);
+              });
+              await metrics.locator('#clinic-analytics-deny').click();
+              if (events.length) throw Error('Analytics fired before consent');
+              await metrics.locator('#clinic-analytics-settings').click();
+              await metrics.locator('#clinic-analytics-allow').click();
+              for (let n=0;n<5;n++) {
+                await metrics.locator('.fatigue-step:visible input').first().check();
+                await metrics.locator('#fatigue-next').click();
+              }
+              await metrics.evaluate(() => document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); }));
+              await metrics.locator('.fatigue-consult-card').first().click();
+              await metrics.locator('#fatigue-result a[href^="tel:"]').click();
+              await metrics.waitForFunction(() => document.getElementById('fatigue-result').hidden === false);
+              for (let i=0;i<50 && events.length<5;i++) await new Promise(r=>setTimeout(r,50));
+              if (events.slice().sort().join(',') !== '/,check_complete,check_open,consult_info_click,contact_click') throw Error('Incorrect metrics: ' + events.join(','));
+              await metrics.locator('#clinic-analytics-settings').click();
+              await metrics.locator('#clinic-analytics-deny').click();
+              await metrics.close();
             } finally { await browser.close(); }
           })().catch(e => { console.error(e); process.exit(1); });
           JS
