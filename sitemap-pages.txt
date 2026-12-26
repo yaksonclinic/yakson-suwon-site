@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /sitemap-pages.txt
+sitemap: false
+---
+{%- assign entries = site.pages | concat: site.posts | concat: site.health_videos | sort: 'url' -%}
+{%- for entry in entries -%}
+  {%- assign last_char = entry.url | slice: -1, 1 -%}
+  {%- assign last_ext = entry.url | slice: -5, 5 -%}
+  {%- if entry.sitemap != false and entry.url != '/404.html' -%}
+    {%- if last_char == '/' or last_ext == '.html' -%}
+      {{ entry.url | absolute_url }}
+{% endif -%}
+  {%- endif -%}
+{%- endfor -%}

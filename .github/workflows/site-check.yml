@@ -20,6 +20,8 @@ jobs:
       - name: Check RSS parser
         run: python3 _scripts/test_naver_blog.py
       - run: bundle exec jekyll build
+      - name: Validate generated XML and fallback text sitemaps
+        run: python3 _scripts/test_sitemaps.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
