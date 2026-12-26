@@ -46,6 +46,8 @@ jobs:
                   const brandLogo = page.locator('.site-header .brand-logo img');
                   if (await brandLogo.count() !== 1 || !(await brandLogo.isVisible())) throw Error('Missing official logo');
                   if (!(await brandLogo.evaluate(img => img.complete && img.naturalWidth === 500 && img.naturalHeight === 500))) throw Error('Official logo did not load');
+                  const logoFrame = await page.locator('.site-header .brand-logo').boundingBox();
+                  if (!logoFrame || logoFrame.width !== 60 || logoFrame.height !== 48) throw Error('Official logo frame is not correctly sized');
                   if (await page.locator('.site-header .brand-mark').count() !== 0) throw Error('Temporary mark still present');
                   if (route === '') {
                     if (await page.locator('.home-hero .home-check-topics a').count() !== 7) throw Error('Missing seven symptom check shortcuts');
