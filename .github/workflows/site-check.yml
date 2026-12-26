@@ -39,7 +39,12 @@ jobs:
             try {
               for (const width of [360, 390, 768, 1280, 1440]) {
                 const page = await browser.newPage({viewport:{width,height:900}});
-                for (const route of ['', 'clinic-facts/', 'editorial-policy/', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/', 'health-videos/', 'symptom-check/', 'symptom-check/autonomic/', 'symptom-check/digestion/', 'symptom-check/menopause/', 'symptom-check/sleep/', 'symptom-check/rhinitis/', 'symptom-check/pain/', 'symptom-check/fatigue/']) {
+                const base = 'http://localhost:8765/yakson-suwon-site/';
+                await page.goto(base + 'articles/');
+                const latestLink = await page.locator('main .post-grid .post-card').first().getAttribute('href');
+                if (!latestLink || !latestLink.startsWith('/yakson-suwon-site/health/')) throw Error('Missing latest health column');
+                const latestRoute = latestLink.slice('/yakson-suwon-site/'.length);
+                for (const route of ['', 'articles/', latestRoute, 'clinic-facts/', 'editorial-policy/', 'first-visit/', 'treatment/', 'clinic/pain/', 'clinic/digestive/', 'faq/', 'health-videos/', 'symptom-check/', 'symptom-check/autonomic/', 'symptom-check/digestion/', 'symptom-check/menopause/', 'symptom-check/sleep/', 'symptom-check/rhinitis/', 'symptom-check/pain/', 'symptom-check/fatigue/']) {
                   const url = 'http://localhost:8765/yakson-suwon-site/' + route;
                   const response = await page.goto(url);
                   if (!response.ok()) throw Error(url + ': ' + response.status());
@@ -84,6 +89,18 @@ jobs:
                     }
                   }
                   if (await page.locator('#site-nav a[href$="/first-visit/"]').count() !== 0) throw Error('Redundant first visit tab still present');
+                  if (route === latestRoute) {
+                    const canonical = 'https://yaksonclinic.github.io/yakson-suwon-site/' + latestRoute;
+                    if (await page.locator('link[rel="canonical"]').getAttribute('href') !== canonical) throw Error('Latest column canonical mismatch');
+                    if (!(await page.locator('meta[name="description"]').getAttribute('content'))) throw Error('Latest column missing description');
+                    const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(n => JSON.parse(n.textContent)));
+                    const article = schemas.find(s => s['@type'] === 'Article');
+                    if (!article || article.mainEntityOfPage?.['@id'] !== canonical || !article.author?.name || !article.datePublished) throw Error('Latest column Article metadata mismatch');
+                    const fallback = await page.request.get(base + 'sitemap-pages.txt');
+                    if (!fallback.ok() || !(await fallback.text()).split(/\r?\n/).includes(canonical)) throw Error('Latest column missing from sitemap');
+                    if (!(await page.locator('.article-content').isVisible())) throw Error('Latest column content hidden');
+                    console.log('Validated latest health column at ' + width + 'px: ' + latestRoute);
+                  }
                   if (route === 'clinic-facts/') {
                     if (await page.locator('main a[href$="/editorial-policy/"]').count() !== 1) throw Error('Missing editorial policy link');
                     const llms = await page.request.get('http://localhost:8765/yakson-suwon-site/llms.txt');
