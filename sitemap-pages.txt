@@ -7,7 +7,7 @@ sitemap: false
 {%- for entry in entries -%}
   {%- assign last_char = entry.url | slice: -1, 1 -%}
   {%- assign last_ext = entry.url | slice: -5, 5 -%}
-  {%- if entry.sitemap != false -%}
+  {%- if entry.sitemap != false and entry.url != '/404.html' -%}
     {%- if last_char == '/' or last_ext == '.html' -%}
       {{ entry.url | absolute_url }}
 {% endif -%}
