@@ -450,3 +450,7 @@
 .fatigue-consult-warm{background:#f8eacb;border-color:#e9d09f;color:#65420e}
 .fatigue-consult-card:hover{filter:brightness(.97)}
 @media(max-width:620px){.home-hero .home-check-topics .tone-fatigue{font-size:15px;min-height:52px;padding:8px 11px}.home-hero .tone-fatigue small{font-size:11px}.fatigue-number-options{grid-template-columns:repeat(4,minmax(0,1fr))}.fatigue-score-card{padding:12px}.fatigue-score-card strong{font-size:38px}.fatigue-consult-grid{grid-template-columns:1fr}}
+
+/* Official clinic logo: display the emblem from the original transparent image. */
+.site-header .brand-logo{display:block;position:relative;flex:0 0 60px;width:60px;height:48px;overflow:hidden}
+.site-header .brand-logo img{display:block;position:absolute;width:80px;height:80px;max-width:none;left:50%;top:-5px;transform:translateX(-53%)}
