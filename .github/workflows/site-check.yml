@@ -43,6 +43,10 @@ jobs:
                   if (!response.ok()) throw Error(url + ': ' + response.status());
                   if (await page.locator('main h1').count() !== 1) throw Error(url + ': missing or duplicate h1');
                   if (!(await page.locator('#site-nav').isVisible())) throw Error('Hidden primary navigation at ' + width);
+                  const brandLogo = page.locator('.site-header .brand-logo img');
+                  if (await brandLogo.count() !== 1 || !(await brandLogo.isVisible())) throw Error('Missing official logo');
+                  if (!(await brandLogo.evaluate(img => img.complete && img.naturalWidth === 500 && img.naturalHeight === 500))) throw Error('Official logo did not load');
+                  if (await page.locator('.site-header .brand-mark').count() !== 0) throw Error('Temporary mark still present');
                   if (route === '') {
                     if (await page.locator('.home-hero .home-check-topics a').count() !== 7) throw Error('Missing seven symptom check shortcuts');
                     const firstTile = await page.locator('.home-hero .check-tile').first().boundingBox();
