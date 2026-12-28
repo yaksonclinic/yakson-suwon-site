@@ -27,6 +27,8 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
+      - name: Verify privacy-minimized analytics and conversion events
+        run: node _scripts/test_analytics.cjs
       - name: Check rendered pages and mobile layout
         run: |
           mkdir -p /tmp/site-check/yakson-suwon-site
