@@ -403,7 +403,6 @@
         <span>일요일·공휴일</span>
       </div>
     </div>
-  </div>
 
   <div class="clinic-link-card">
     <div>
