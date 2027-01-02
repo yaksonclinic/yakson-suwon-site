@@ -1,3 +1,9 @@
+---
+layout: default
+permalink: /clinic/digestive/
+title: "소화불량·식후 더부룩함 상담"
+description: "식후 더부룩함이나 명치 답답함이 반복될 때, 식사·배변 양상과 기존 검사 결과를 함께 살피는 진료 과정을 안내합니다."
+---
 <style>
   .clinic-page-hero{
     padding:84px 0 64px;
