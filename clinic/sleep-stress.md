@@ -1,3 +1,9 @@
+---
+layout: default
+permalink: /clinic/sleep-stress/
+title: "불면·두근거림과 스트레스 상담"
+description: "잠들기 어렵거나 자주 깨고 두근거림이 함께 있을 때, 수면 양상과 생활 습관, 기존 검사·복용약을 어떻게 살피는지 안내합니다."
+---
 <style>
   .clinic-page-hero{
     padding:84px 0 64px;
